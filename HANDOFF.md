@@ -55,11 +55,25 @@
 - Топка не моделируется, Cp постоянные, гранула — псевдопервый порядок.
 - pytest не установлен: тесты на stdlib `unittest`.
 
+## Витрина (готово)
+
+- `docs/index.html` — самодостаточный интерактивный отчёт: KPI, профили по длине
+  слоя с наведением, скраббер прогрева (слайдер по t + play), потолок
+  равновесия, таблица валидации, схема модели. Без CDN и сети.
+- `scripts/build_report.py` → `docs/report/data.js` (`window.SMR`), LF, 108 КБ.
+- `scripts/style.py` — общая тёмная тема графиков (палитра как у страницы).
+- `.github/workflows/ci.yml` — тесты на Python 3.11 и 3.12; бейдж в README.
+- `.github/workflows/pages.yml` — пересобирает `data.js` и публикует `docs/`.
+- Опубликовано: https://amir2008bai.github.io/smr-reactor-surrogate/
+- `git push` из песочницы не работает (schannel/credential helper); коммиты
+  отправляются через `.cache/push_via_api.py` (Git Data API, тот же tree).
+
 ## Команды
 
 ```bash
 make test        # 21 тест валидации
 make run         # JSON + docs/figures/smr_1d_base_profile.png
 make transient   # прогрев + docs/figures/smr_1d_base_transient.png
+make report      # пересобрать docs/report/data.js для страницы отчёта
 make repro       # тесты + пересборка всех артефактов с нуля
 ```
