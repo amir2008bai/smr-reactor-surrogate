@@ -1,0 +1,3 @@
+# The report bundle is a generated artifact that must stay byte-identical to what
+# scripts/build_report.py writes, so git must not touch its line endings.
+docs/report/data.js -text
