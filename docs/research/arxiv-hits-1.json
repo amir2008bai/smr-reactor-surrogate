@@ -1,0 +1,492 @@
+[
+ {
+  "title": "Machine Learning-Driven Chemical Reactor Network Modeling of the Sandia-D Flame",
+  "year": "2026",
+  "id": "2606.14729v1",
+  "summary": "Turbulent combustion simulations are crucial for many scientific and engineering systems. However, the high cost to fully resolve the complex multiscale and multiphysics behavior makes direct simulation typically infeasible. The equivalent reactor network (ERN) approach attempts to improve computational efficiency by replacing a multidimensional turbulent simulation with a series of much cheaper 0-D and 1-D chemical reactors, providing a surrogate model that retains detailed chemistry at the cost of simplified flow physics. However, their development remains a challenge, often requiring either",
+  "q": "all:%22surrogate%20model%22%20AND%20all:"
+ },
+ {
+  "title": "Data-driven decision-focused surrogate modeling",
+  "year": "2023",
+  "id": "2308.12161v2",
+  "summary": "We introduce the concept of decision-focused surrogate modeling for solving computationally challenging nonlinear optimization problems in real-time settings. The proposed data-driven framework seeks to learn a simpler, e.g. convex, surrogate optimization model that is trained to minimize the decision prediction error, which is defined as the difference between the optimal solutions of the original and the surrogate optimization models. The learning problem, formulated as a bilevel program, can be viewed as a data-driven inverse optimization problem to which we apply a decomposition-based solu",
+  "q": "all:%22surrogate%20model%22%20AND%20all:"
+ },
+ {
+  "title": "Polynomial Chaos Expansions on Principal Geodesic Grassmannian Submanifolds for Surrogate Modeling and Uncertainty Quantification",
+  "year": "2024",
+  "id": "2401.16683v1",
+  "summary": "In this work we introduce a manifold learning-based surrogate modeling framework for uncertainty quantification in high-dimensional stochastic systems. Our first goal is to perform data mining on the available simulation data to identify a set of low-dimensional (latent) descriptors that efficiently parameterize the response of the high-dimensional computational model. To this end, we employ Principal Geodesic Analysis on the Grassmann manifold of the response to identify a set of disjoint principal geodesic submanifolds, of possibly different dimension, that captures the variation in the data",
+  "q": "all:%22surrogate%20model%22%20AND%20all:"
+ },
+ {
+  "title": "Convergence Certificate for Stochastic Derivative-Free Trust-Region Methods based on Gaussian Processes",
+  "year": "2020",
+  "id": "2010.01120v1",
+  "summary": "In many machine learning applications, one wants to learn the unknown objective and constraint functions of an optimization problem from available data and then apply some technique to attain a local optimizer of the learned model. This work considers Gaussian processes as global surrogate models and utilizes them in conjunction with derivative-free trust-region methods. It is well known that derivative-free trust-region methods converge globally---provided the surrogate model is probabilistically fully linear. We prove that \\glspl{gp} are indeed probabilistically fully linear, thus resulting ",
+  "q": "all:%22surrogate%20model%22%20AND%20all:"
+ },
+ {
+  "title": "Identification of MIMO Wiener-type Koopman Models for Data-Driven Model Reduction using Deep Learning",
+  "year": "2022",
+  "id": "2201.12669v2",
+  "summary": "We use Koopman theory to develop a data-driven nonlinear model reduction and identification strategy for multiple-input multiple-output (MIMO) input-affine dynamical systems. While the present literature has focused on linear and bilinear Koopman models, we derive and use a Wiener-type Koopman formulation. We discuss that the Wiener structure is particularly suitable for model reduction, and can be naturally derived from Koopman theory. Moreover, the Wiener block-structure unifies the mathematical simplicity of linear dynamical blocks and the accuracy of bilinear dynamics. We present a Koopman",
+  "q": "all:%22surrogate%20model%22%20AND%20all:"
+ },
+ {
+  "title": "Discovery of mixing characteristics for enhancing coiled reactor performance through a Bayesian Optimisation-CFD approach",
+  "year": "2023",
+  "id": "2305.16929v1",
+  "summary": "Processes involving the manufacture of fine/bulk chemicals, pharmaceuticals, biofuels, and waste treatment require plug flow characteristics to minimise their energy consumption and costs, and maximise product quality. One such versatile flow chemistry platform is the coiled tube reactor subjected to oscillatory motion, producing excellent plug flow qualities equivalent to well-mixed tanks-in-series 'N'. In this study, we discover the critical features of these flows that result in high plug flow performance using a data-driven approach. This is done by integrating Bayesian optimisation, a sur",
+  "q": "all:%22surrogate%20model%22%20AND%20all:"
+ },
+ {
+  "title": "Deep Surrogate Models for Multi-dimensional Regression of Reactor Power",
+  "year": "2020",
+  "id": "2007.05435v2",
+  "summary": "There is renewed interest in developing small modular reactors and micro-reactors. Innovation is necessary in both construction and operation methods of these reactors to be financially attractive. For operation, an area of interest is the development of fully autonomous reactor control. Significant efforts are necessary to demonstrate an autonomous control framework for a nuclear system, while adhering to established safety criteria. Our group has proposed and received support for demonstration of an autonomous framework on a subcritical system: the MIT Graphite Exponential Pile. In order to ",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Machine Learning-Assisted Surrogate Modeling with Multi-Objective Optimization and Decision-Making of a Steam Methane Reforming Reactor",
+  "year": "2025",
+  "id": "2507.07641v1",
+  "summary": "This study presents an integrated modeling and optimization framework for a steam methane reforming (SMR) reactor, combining a mathematical model, artificial neural network (ANN)-based hybrid modeling, advanced multi-objective optimization (MOO) and multi-criteria decision-making (MCDM) techniques. A one-dimensional fixed-bed reactor model accounting for internal mass transfer resistance was employed to simulate reactor performance. To reduce the high computational cost of the mathematical model, a hybrid ANN surrogate was constructed, achieving a 93.8% reduction in average simulation time whi",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Multifidelity Surrogate Modeling of Depressurized Loss of Forced Cooling in High-temperature Gas Reactors",
+  "year": "2026",
+  "id": "2603.14143v1",
+  "summary": "High-fidelity computational fluid dynamics (CFD) simulations are widely used to analyze nuclear reactor transients, but are computationally expensive when exploring large parameter spaces. Multifidelity surrogate models offer an approach to reduce cost by combining information from simulations of varying resolution. In this work, several multifidelity machine learning methods were evaluated for predicting the time to onset of natural circulation (ONC) and the temperature after ONC for a high-temperature gas reactor (HTGR) depressurized loss of forced cooling transient. A CFD model was develope",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Machine learning-assisted surrogate construction for full-core fuel performance analysis",
+  "year": "2021",
+  "id": "2104.09499v1",
+  "summary": "Accurately predicting the behavior of a nuclear reactor requires multiphysics simulation of coupled neutronics, thermal-hydraulics and fuel thermo-mechanics. The fuel thermo-mechanical response provides essential information for operational limits and safety analysis. Traditionally, fuel performance analysis is performed standalone, using calculated spatial-temporal power distribution and thermal boundary conditions from the coupled neutronics-thermal-hydraulics simulation as input. Such one-way coupling is result of the high cost induced by the full-core fuel performance analysis, which provi",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "High-fidelity Modeling of Full-scale Pressurized Water Reactor Flow Fields for Machine Learning Applications",
+  "year": "2026",
+  "id": "2605.24763v1",
+  "summary": "This work presents a high-fidelity computational fluid dynamics (CFD) and data-driven modeling framework for assembly-level flow characterization in a four-loop pressurized water reactor (PWR). A full lower-plenum and core-inlet domain was constructed using publicly available geometry and operating conditions, enabling transient simulations with pump-induced swirl boundary conditions. The results show that cold-leg swirl and lower-plenum transport generate strongly heterogeneous assembly-wise inlet flow distributions, particularly near the lower core region, while axial resistance and mixing p",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Enhancing Nuclear Reactor Core Simulation through Data-Based Surrogate Models",
+  "year": "2025",
+  "id": "2511.16148v3",
+  "summary": "In recent years, there has been an increasing need for Nuclear Power Plants (NPPs) to improve flexibility in order to match the rapid growth of renewable energies. The Operator Assistance Predictive System (OAPS) developed by Framatome addresses this problem through Model Predictive Control (MPC). In this work, we aim to improve MPC methods through data-driven simulation schemes. Thus, from a set of nonlinear stiff ordinary differential equations (ODEs), this paper introduces two surrogate models acting as alternative simulation schemes to enhance nuclear reactor core simulation. We show that ",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Machine-learning surrogate models for nonlinear energetic-particle transport predictions in ITER",
+  "year": "2026",
+  "id": "2608.11058v1",
+  "summary": "Fast and accurate prediction of energetic-particle transport driven by Alfvén eigenmode (AE) instabilities is essential for integrated modeling workflows used in the design and optimization of burning plasma fusion reactors. In this work, we develop machine-learning-based surrogate models for rapid prediction of energetic beam and alpha-particle transport fluxes, together with predictive uncertainty estimates, for an ITER steady-state scenario. Two complementary surrogate methodologies, Gaussian process (GP) regression and hierarchical neural networks (NNs), are trained using nonlinear FAR3d g",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Artificial Intelligence in Reactor Physics: Current Status and Future Prospects",
+  "year": "2025",
+  "id": "2503.02440v2",
+  "summary": "Reactor physics is the study of neutron properties, focusing on using models to examine the interactions between neutrons and materials in nuclear reactors. Artificial intelligence (AI) has made significant contributions to reactor physics, e.g., in operational simulations, safety design, real-time monitoring, core management and maintenance. This paper presents a comprehensive review of AI approaches in reactor physics, especially considering the category of Machine Learning (ML), with the aim of describing the application scenarios, frontier topics, unsolved challenges and future research di",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Conformal Approach To Gaussian Process Surrogate Evaluation With Coverage Guarantees",
+  "year": "2024",
+  "id": "2401.07733v1",
+  "summary": "Gaussian processes (GPs) are a Bayesian machine learning approach widely used to construct surrogate models for the uncertainty quantification of computer simulation codes in industrial applications. It provides both a mean predictor and an estimate of the posterior prediction variance, the latter being used to produce Bayesian credibility intervals. Interpreting these intervals relies on the Gaussianity of the simulation model as well as the well-specification of the priors which are not always appropriate. We propose to address this issue with the help of conformal prediction. In the present",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Neural Operator-Based Surrogate Model for CFD:Helical Coil Steam Generator in Small Modular Reactor",
+  "year": "2026",
+  "id": "2605.30277v1",
+  "summary": "Real-time thermal-hydraulic simulation is essential for digital twin (DT) technology that supports the safe and efficient operation of small modular reactors (SMRs). Computational fluid dynamics (CFD) provides high-fidelity flow analysis, but its computational cost prevents direct use in DT applications. AI-based surrogate modeling has been actively investigated to address this limitation, yet neural operator--based surrogates for CFD-level transient analysis of SMR-specific geometries have not been reported. This study presents an integrated framework that combines a reduced-order model (ROM)",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Interpretable Multifidelity Learning with Kolmogorov-Arnold Networks for Spatiotemporal Nuclear Reactor Flow Modeling",
+  "year": "2026",
+  "id": "2611.08512v1",
+  "summary": "High-fidelity computational fluid dynamics (CFD) simulations of nuclear reactor systems are computationally expensive, motivating machine learning methods that reduce cost while preserving accuracy. Multifidelity surrogate modeling addresses this by combining inexpensive low-fidelity data with limited high-fidelity data. This work investigates whether the high-fidelity data required to predict the spatiotemporal mass flow rate across all 193 fuel assemblies of a pressurized water reactor (PWR) core can be reduced, comparing black-box multifidelity feedforward neural networks (MFNNs) with inter",
+  "q": "all:%22machine%20learning%22%20AND%20all"
+ },
+ {
+  "title": "Physics-Informed Neural Networks as Fast Surrogate Models for Electrochemical Flow Reactors",
+  "year": "2026",
+  "id": "2608.19209v1",
+  "summary": "This work presents a physics-informed neural network (PINN) for modeling a transient two-dimensional electrochemical flow reactor with diffusion, migration, convection, and nonlinear anodic Butler--Volmer kinetics. The model is trained without labeled concentration data by embedding the governing transport equation and all initial and boundary conditions into a composite loss function. Spatial and temporal coordinates together with anodic overpotential, temperature, inlet concentration, maximum flow velocity, and diffusivity are used as inputs, allowing the network to predict concentration fie",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "Physics-Informed Neural Networks with Hard Linear Equality Constraints",
+  "year": "2024",
+  "id": "2402.07251v1",
+  "summary": "Surrogate modeling is used to replace computationally expensive simulations. Neural networks have been widely applied as surrogate models that enable efficient evaluations over complex physical systems. Despite this, neural networks are data-driven models and devoid of any physics. The incorporation of physics into neural networks can improve generalization and data efficiency. The physics-informed neural network (PINN) is an approach to leverage known physical constraints present in the data, but it cannot strictly satisfy them in the predictions. This work proposes a novel physics-informed n",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "Residual resampling-based physics-informed neural network for neutron diffusion equations",
+  "year": "2024",
+  "id": "2407.10988v1",
+  "summary": "The neutron diffusion equation plays a pivotal role in the analysis of nuclear reactors. Nevertheless, employing the Physics-Informed Neural Network (PINN) method for its solution entails certain limitations. Traditional PINN approaches often utilize fully connected network (FCN) architecture, which is susceptible to overfitting, training instability, and gradient vanishing issues as the network depth increases. These challenges result in accuracy bottlenecks in the solution. In response to these issues, the Residual-based Resample Physics-Informed Neural Network(R2-PINN) is proposed, which pr",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "On the uncertainty analysis of the data-enabled physics-informed neural network for solving neutron diffusion eigenvalue problem",
+  "year": "2023",
+  "id": "2303.08455v3",
+  "summary": "In practical engineering experiments, the data obtained through detectors are inevitably noisy. For the already proposed data-enabled physics-informed neural network (DEPINN) \\citep{DEPINN}, we investigate the performance of DEPINN in calculating the neutron diffusion eigenvalue problem from several perspectives when the prior data contain different scales of noise. Further, in order to reduce the effect of noise and improve the utilization of the noisy prior data, we propose innovative interval loss functions and give some rigorous mathematical proofs. The robustness of DEPINN is examined on ",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "Physics-informed neural network for predicting fatigue life of unirradiated and irradiated austenitic and ferritic/martensitic steels under reactor-relevant conditions",
+  "year": "2025",
+  "id": "2508.17303v3",
+  "summary": "This study proposes a Physics-Informed Neural Network (PINN) framework to predict the low-cycle fatigue (LCF) life of irradiated austenitic and ferritic/martensitic (F/M) steels used in nuclear reactors. These materials undergo cyclic loading, neutron irradiation, and elevated temperatures, leading to complex degradation mechanisms that are difficult to capture with conventional empirical or purely data-driven models. The proposed PINN embeds fatigue-life governing physical constraints into the loss function, enabling physically consistent learning while improving predictive accuracy, reliabil",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "A data-enabled physics-informed neural network with comprehensive numerical study on solving neutron diffusion eigenvalue problems",
+  "year": "2022",
+  "id": "2208.13483v3",
+  "summary": "We present a data-enabled physics-informed neural network (DEPINN) with comprehensive numerical study for solving industrial scale neutron diffusion eigenvalue problems (NDEPs). In order to achieve an engineering acceptable accuracy for complex engineering problems, a very small amount of prior data from physical experiments are suggested to be used, to improve the accuracy and efficiency of training. We design an adaptive optimization procedure with Adam and LBFGS to accelerate the convergence in the training stage. We discuss the effect of different physical parameters, sampling techniques, ",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "Joint Initialization of Flux Networks and Effective Multiplication Factor for Physics-Informed Neural Networks Solving Neutron Diffusion Problems",
+  "year": "2026",
+  "id": "2608.25443v1",
+  "summary": "Efficient determination of the effective multiplication factor (keff) is an important computational task in reactor core neutronics analysis. Physics-informed neural networks (PINNs) incorporate neutron diffusion equations and boundary conditions into network training to efficiently determine the neutron flux distribution and keff. To further improve the efficiency of keff calculations using PINNs, a Joint Initialization Physics-Informed Neural Network (JI-PINN) is proposed in this work. In this method, a low-resolution approximate solution to the K-eigenvalue problem is used to construct a jo",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "A Model Hierarchy for Predicting the Flow in Stirred Tanks with Physics-Informed Neural Networks",
+  "year": "2024",
+  "id": "2403.04576v1",
+  "summary": "This paper explores the potential of Physics-Informed Neural Networks (PINNs) to serve as Reduced Order Models (ROMs) for simulating the flow field within stirred tank reactors (STRs). We solve the two-dimensional stationary Navier-Stokes equations within a geometrically intricate domain and explore methodologies that allow us to integrate additional physical insights into the model. These approaches include imposing the Dirichlet boundary conditions (BCs) strongly and employing domain decomposition (DD), with both overlapping and non-overlapping subdomains. We adapt the Extended Physics-Infor",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "Physics-Informed Neural Networks for Estimating Convective Heat Transfer in Jet Impingement Cooling: A Comparison with Conjugate Heat Transfer Simulations",
+  "year": "2025",
+  "id": "2507.09356v1",
+  "summary": "Efficient cooling is vital for the performance and reliability of modern systems such as electronics, nuclear reactors, and industrial equipment. Jet impingement cooling is widely used for its high local heat transfer rates. Accurate estimation of convective heat transfer coefficient (CHTC) is essential for design, simulation, and control of thermal systems. However, estimating spatially varying CHTCs from limited and noisy temperature data poses a challenging inverse problem. This study presents a physics-informed neural network (PINN) framework to estimate both averaged and spatially varying",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "Physics-Informed Neural Networks for Dynamic Process Operations with Limited Physical Knowledge and Data",
+  "year": "2024",
+  "id": "2406.01528v3",
+  "summary": "In chemical engineering, process data are expensive to acquire, and complex phenomena are difficult to fully model. We explore the use of physics-informed neural networks (PINNs) for modeling dynamic processes with incomplete mechanistic semi-explicit differential-algebraic equation systems and scarce process data. In particular, we focus on estimating states for which neither direct observational data nor constitutive equations are available. We propose an easy-to-apply heuristic to assess whether estimation of such states may be possible. As numerical examples, we consider a continuously sti",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "Physics-informed neural networks need a physicist to be accurate: the case of mass and heat transport in Fischer-Tropsch catalyst particles",
+  "year": "2024",
+  "id": "2411.10048v1",
+  "summary": "Physics-Informed Neural Networks (PINNs) have emerged as an influential technology, merging the swift and automated capabilities of machine learning with the precision and dependability of simulations grounded in theoretical physics. PINNs are often employed to solve algebraic or differential equations to replace some or even all steps of multi-stage computational workflows, leading to their significant speed-up. However, wide adoption of PINNs is still hindered by reliability issues, particularly at extreme ends of the input parameter ranges. In this study, we demonstrate this in the context ",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "PINNs for Solving Two-Flavor Neutrino Oscillations in Vacuum and Matter Environments for Atmospheric and Reactor Neutrinos: A detailed analysis",
+  "year": "2026",
+  "id": "2604.22862v3",
+  "summary": "Neutrino oscillations provide crucial insights into fundamental particle physics, with two-flavor approximations offering a robust framework for analyzing reactor and atmospheric phenomena. Currently, standard numerical integrators represent the gold standard for solving the associated evolution equations, achieving machine precision at negligible computational cost. However, Physics-Informed Neural Networks (PINNs) have recently emerged as a powerful surrogate model for handling high-dimensional systems, complex geometries, and inverse parameter estimation. In this paper, we establish a found",
+  "q": "all:%22physics-informed%20neural%20netwo"
+ },
+ {
+  "title": "Stiff-PINN: Physics-Informed Neural Network for Stiff Chemical Kinetics",
+  "year": "2020",
+  "id": "2011.04520v2",
+  "summary": "Recently developed physics-informed neural network (PINN) has achieved success in many science and engineering disciplines by encoding physics laws into the loss functions of the neural network, such that the network not only conforms to the measurements, initial and boundary conditions but also satisfies the governing equations. This work first investigates the performance of PINN in solving stiff chemical kinetic problems with governing equations of stiff ordinary differential equations (ODEs). The results elucidate the challenges of utilizing PINN in stiff ODE systems. Consequently, we empl",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "A multi-scale sampling method for accurate and robust deep neural network to predict combustion chemical kinetics",
+  "year": "2022",
+  "id": "2201.03549v2",
+  "summary": "Machine learning has long been considered as a black box for predicting combustion chemical kinetics due to the extremely large number of parameters and the lack of evaluation standards and reproducibility. The current work aims to understand two basic questions regarding the deep neural network (DNN) method: what data the DNN needs and how general the DNN method can be. Sampling and preprocessing determine the DNN training dataset, further affect DNN prediction ability. The current work proposes using Box-Cox transformation (BCT) to preprocess the combustion data. In addition, this work compa",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "A Neural Network Inspired Formulation of Chemical Kinetics",
+  "year": "2020",
+  "id": "2008.08483v1",
+  "summary": "A method which casts the chemical source term computation into an artificial neural network (ANN)-inspired form is presented. This approach is well-suited for use on emerging supercomputing platforms that rely on graphical processing units (GPUs). The resulting equations allow for a GPU-friendly matrix-multiplication based source term estimation where the leading dimension (batch size) can be interpreted as the number of chemically reacting cells in the domain; as such, the approach can be readily adapted in high-fidelity solvers for which an MPI rank offloads the source term computation task ",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "KiNet: A Deep Neural Network Representation of Chemical Kinetics",
+  "year": "2021",
+  "id": "2108.00455v1",
+  "summary": "Deep learning is a potential approach to automatically develop kinetic models from experimental data. We propose a deep neural network model of KiNet to represent chemical kinetics. KiNet takes the current composition states and predicts the evolution of the states after a fixed time step. The long-period evolution of the states and their gradients to model parameters can be efficiently obtained by recursively applying the KiNet model multiple times. To address the challenges of the high-dimensional composition space and error accumulation in long-period prediction, the architecture of KiNet i",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "A Data-Driven Parametric Reduced-Order Chemical Kinetics Model Derived from Atomistic Simulations",
+  "year": "2026",
+  "id": "2605.16330v1",
+  "summary": "Coarse-grained modeling in molecular simulations serves not only to extend accessible time and length scales beyond atomistic limits, but also to reduce high-dimensional chemical data to low-dimensional representations that expose the underlying latent structure. In the context of energetic materials, reduced-order chemical kinetics models are essential for describing thermally driven decomposition, deflagration, and detonation. Recent data-driven approaches based on machine learning and dimensionality reduction have shown promise for constructing such models directly from atomistic simulation",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "A deep learning-based ODE solver for chemical kinetics",
+  "year": "2020",
+  "id": "2012.12654v1",
+  "summary": "Developing efficient and accurate algorithms for chemistry integration is a challenging task due to its strong stiffness and high dimensionality. The current work presents a deep learning-based numerical method called DeepCombustion0.0 to solve stiff ordinary differential equation systems. The homogeneous autoignition of DME/air mixture, including 54 species, is adopted as an example to illustrate the validity and accuracy of the algorithm. The training and testing datasets cover a wide range of temperature, pressure, and mixture conditions between 750-1200 K, 30-50 atm, and equivalence ratio ",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "ChemNODE: A Neural Ordinary Differential Equations Approach for Chemical Kinetics Solvers",
+  "year": "2020",
+  "id": "2101.04749v3",
+  "summary": "Solving for detailed chemical kinetics remains one of the major bottlenecks for computational fluid dynamics simulations of reacting flows using a finite-rate-chemistry approach. This has motivated the use of fully connected artificial neural networks to predict stiff chemical source terms as functions of the thermochemical state of the combustion system. However, due to the nonlinearities and multi-scale nature of combustion, the predicted solution often diverges from the true solution when these deep learning models are coupled with a computational fluid dynamics solver. This is because thes",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "Accelerating Chemical Kinetics for Exoplanet Atmospheres using Neural Networks",
+  "year": "2026",
+  "id": "2609.00428v1",
+  "summary": "Observations increasingly reveal the coupled radiative, chemical, and dynamical processes that shape exoplanet atmospheres. Interpreting these atmospheres requires models that can capture this complexity. However, multidimensional models remain fundamentally limited by computational cost, and answering key questions requires simulating the governing physical mechanisms at speeds classical methods cannot achieve. As a result, models often rely on simplifying approximations, such as equilibrium chemistry, even when those assumptions miss important effects. There is a pressing need for fast and a",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "Using a neural network approach to accelerate disequilibrium chemistry calculations in exoplanet atmospheres",
+  "year": "2023",
+  "id": "2306.07074v1",
+  "summary": "In this era of exoplanet characterisation with JWST, the need for a fast implementation of classical forward models to understand the chemical and physical processes in exoplanet atmospheres is more important than ever. Notably, the time-dependent ordinary differential equations to be solved by chemical kinetics codes are very time-consuming to compute. In this study, we focus on the implementation of neural networks to replace mathematical frameworks in one-dimensional chemical kinetics codes. Using the gravity profile, temperature-pressure profiles, initial mixing ratios, and stellar flux of",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "A deep learning-based model reduction (DeePMR) method for simplifying chemical kinetics",
+  "year": "2022",
+  "id": "2201.02025v3",
+  "summary": "A deep learning-based model reduction (DeePMR) method for simplifying chemical kinetics is proposed and validated using high-temperature auto-ignitions, perfectly stirred reactors (PSR), and one-dimensional freely propagating flames of n-heptane/air mixtures. The mechanism reduction is modeled as an optimization problem on Boolean space, where a Boolean vector, each entry corresponding to a species, represents a reduced mechanism. The optimization goal is to minimize the reduced mechanism size given the error tolerance of a group of pre-selected benchmark quantities. The key idea of the DeePMR",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "Autonomous Kinetic Modeling of Biomass Pyrolysis using Chemical Reaction Neural Networks",
+  "year": "2021",
+  "id": "2105.11397v2",
+  "summary": "Modeling the burning processes of biomass such as wood, grass, and crops is crucial for the modeling and prediction of wildland and urban fire behavior. Despite its importance, the burning of solid fuels remains poorly understood, which can be partly attributed to the unknown chemical kinetics of most solid fuels. Most available kinetic models were built upon expert knowledge, which requires chemical insights and years of experience. This work presents a framework for autonomously discovering biomass pyrolysis kinetic models from thermogravimetric analyzer (TGA) experimental data using the rec",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "The Stabilized Explicit Variable-Load Solver with Machine Learning Acceleration for the Rapid Solution of Stiff Chemical Kinetics",
+  "year": "2019",
+  "id": "1905.09395v3",
+  "summary": "In this study, a fast and stable machine-learned hybrid algorithm implemented in TensorFlow for the integration of stiff chemical kinetics is introduced. Numerical solutions to differential equations are at the core of computational fluid dynamics calculations. As the size and complexity of the simulations grow, so does the need for computational power and time. Many efforts have been made to implement stiff chemistry solvers on GPUs but have not been highly successful because of the logical divergence in traditional stiff solver algorithms. Because of these constrains, a novel Explicit Stabil",
+  "q": "all:%22neural%20network%22%20AND%20all:%"
+ },
+ {
+  "title": "Digital Twin-Centered Hybrid Data-Driven Multi-Stage Deep Learning Framework for Enhanced Nuclear Reactor Power Prediction",
+  "year": "2022",
+  "id": "2211.13157v4",
+  "summary": "The accurate and efficient modeling of nuclear reactor transients is crucial for ensuring safe and optimal reactor operation. Traditional physics-based models, while valuable, can be computationally intensive and may not fully capture the complexities of real-world reactor behavior. This paper introduces a novel hybrid digital twin-focused multi-stage deep learning framework that addresses these limitations, offering a faster and more robust solution for predicting the final steady-state power of reactor transients. By leveraging a combination of feed-forward neural networks with both classifi",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Advanced Transient Diagnostic with Ensemble Digital Twin Modeling",
+  "year": "2022",
+  "id": "2205.11469v1",
+  "summary": "The use of machine learning (ML) model as digital-twins for reduced-order-modeling (ROM) in lieu of system codes has grown traction over the past few years. However, due to the complex and non-linear nature of nuclear reactor transients as well as the large range of tasks required, it is infeasible for a single ML model to generalize across all tasks. In this paper, we incorporate issue specific digital-twin ML models with ensembles to enhance the prediction outcome. The ensemble also utilizes an indirect probabilistic tracking method of surrogate state variables to produce accurate prediction",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Virtual Sensing-Enabled Digital Twin Framework for Real-Time Monitoring of Nuclear Systems Leveraging Deep Neural Operators",
+  "year": "2024",
+  "id": "2410.13762v2",
+  "summary": "Effective real-time monitoring is a foundation of digital twin technology, crucial for detecting material degradation and maintaining the structural integrity of nuclear systems to ensure both safety and operational efficiency. Traditional physical sensor systems face limitations such as installation challenges, high costs, and difficulty measuring critical parameters in hard-to-reach or harsh environments, often resulting in incomplete data coverage. Machine learning-driven virtual sensors, integrated within a digital twin framework, offer a transformative solution by enhancing physical senso",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "The PUR-1 Cyber-Physical Digital Twin",
+  "year": "2026",
+  "id": "2608.30186v2",
+  "summary": "Digital twin technologies have the potential to improve operational flexibility and responsiveness capabilities of nuclear systems. To provide decision support, cyber event characterization, state estimation, predictive control, and real-time dynamic processing of operational data, however, an efficient digital twin needs to integrate multiple models (data-driven as well as physics-based) with explainability while at the same time maintain two-way synchronization with the physical facility at a time constant less than its operational cycle. In this work, we present the Purdue University Reacto",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "An AI-Driven Thermal-Fluid Testbed for Advanced Small Modular Reactors: Integration of Digital Twin and Large Language Models",
+  "year": "2025",
+  "id": "2507.06399v1",
+  "summary": "This paper presents a multipurpose artificial intelligence (AI)-driven thermal-fluid testbed designed to advance Small Modular Reactor technologies by seamlessly integrating physical experimentation with advanced computational intelligence. The platform uniquely combines a versatile three-loop thermal-fluid facility with a high-fidelity digital twin and sophisticated AI frameworks for real-time prediction, control, and operational assistance. Methodologically, the testbed's digital twin, built upon the System Analysis Module code, is coupled with a Gated Recurrent Unit (GRU) neural network. Th",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Practical Applications of Gaussian Process with Uncertainty Quantification and Sensitivity Analysis for Digital Twin for Accident Tolerant Fuel",
+  "year": "2022",
+  "id": "2210.07495v1",
+  "summary": "The application of digital twin (DT) technology to the nuclear field is one of the challenges in the future development of nuclear energy. Possible applications of DT technology in the nuclear field are expected to be very wide: operate commercial nuclear reactors, monitor spent fuel storage and disposal facilities, and develop new nuclear systems. As U.S. Nuclear Regulatory Committee (NRC) recently announced, machine learning (ML) and artificial intelligence (AI) will be new domains in the nuclear field. Considering the data science perspective, Gaussian Process (GP) has proven to be an ML al",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Constrained optimization of sensor placement for nuclear digital twins",
+  "year": "2023",
+  "id": "2306.13637v2",
+  "summary": "The deployment of extensive sensor arrays in nuclear reactors is infeasible due to challenging operating conditions and inherent spatial limitations. Strategically placing sensors within defined spatial constraints is essential for the reconstruction of reactor flow fields and the creation of nuclear digital twins. We develop a data-driven technique that incorporates constraints into an optimization framework for sensor placement, with the primary objective of minimizing reconstruction errors under noisy sensor measurements. The proposed greedy algorithm optimizes sensor locations over high-di",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Variational Digital Twins",
+  "year": "2025",
+  "id": "2507.01047v1",
+  "summary": "While digital twins (DT) hold promise for providing real-time insights into complex energy assets, much of the current literature either does not offer a clear framework for information exchange between the model and the asset, lacks key features needed for real-time implementation, or gives limited attention to model uncertainty. Here, we aim to solve these gaps by proposing a variational digital twin (VDT) framework that augments standard neural architectures with a single Bayesian output layer. This lightweight addition, along with a novel VDT updating algorithm, lets a twin update in secon",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Agent-Based Modeling and Deep Neural Networks for Establishing Digital Twins of Secure Facilities under Sensing Restrictions",
+  "year": "2025",
+  "id": "2503.23147v1",
+  "summary": "Digital twin technologies help practitioners simulate, monitor, and predict undesirable outcomes in-silico, while avoiding the cost and risks of conducting live simulation exercises. Virtual reality (VR) based digital twin technologies are especially useful when monitoring human Patterns of Life (POL) in secure nuclear facilities, where live simulation exercises are too dangerous and costly to ever perform. However, the high-security status of such facilities may restrict modelers from deploying human activity sensors for data collection. This problem was encountered when deploying MetaPOL, a ",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Machine Learning and Artificial Intelligence-Driven Multi-Scale Modeling for High Burnup Accident-Tolerant Fuels for Light Water-Based SMR Applications",
+  "year": "2022",
+  "id": "2209.12146v1",
+  "summary": "The concept of small modular reactor has changed the outlook for tackling future energy crises. This new reactor technology is very promising considering its lower investment requirements, modularity, design simplicity, and enhanced safety features. The application of artificial intelligence-driven multi-scale modeling (neutronics, thermal hydraulics, fuel performance, etc.) incorporating Digital Twin and associated uncertainties in the research of small modular reactors is a recent concept. In this work, a comprehensive study is conducted on the multiscale modeling of accident-tolerant fuels.",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Uncertainty Quantification and Software Risk Analysis for Digital Twins in the Nearly Autonomous Management and Control Systems: A Review",
+  "year": "2021",
+  "id": "2103.03680v1",
+  "summary": "A nearly autonomous management and control (NAMAC) system is designed to furnish recommendations to operators for achieving particular goals based on NAMAC's knowledge base. As a critical component in a NAMAC system, digital twins (DTs) are used to extract information from the knowledge base to support decision-making in reactor control and management during all modes of plant operations. With the advancement of artificial intelligence and data-driven methods, machine learning algorithms are used to build DTs of various functions in the NAMAC system. To evaluate the uncertainty of DTs and its ",
+  "q": "all:%22digital%20twin%22%20AND%20all:%22"
+ },
+ {
+  "title": "Computationally efficient Gauss-Newton reinforcement learning for model predictive control",
+  "year": "2025",
+  "id": "2508.02441v2",
+  "summary": "Model predictive control (MPC) is widely used in process control due to its interpretability and ability to handle constraints. As a parametric policy in reinforcement learning (RL), MPC offers strong initial performance and low data requirements compared to black-box policies like neural networks. However, most RL methods rely on first-order updates, which scale well to large parameter spaces but converge at most linearly, making them inefficient when each policy update requires solving an optimal control problem, as is the case with MPC. While MPC policies are typically low parameterized and",
+  "q": "all:%22model%20predictive%20control%22%2"
+ },
+ {
+  "title": "Reinforcement Learning-based Control via Y-wise Affine Neural Networks: Comparative Case Studies for Chemical Processes",
+  "year": "2026",
+  "id": "2605.21211v1",
+  "summary": "In this work we present an efficient and practically implementable approach for the application of reinforcement learning (RL)-based control in chemical process systems. This is an area that has yet to widely adopt RL-based control largely due to inherent challenges in trusting RL algorithms and the time-consuming process of training reliable agents. To address these challenges, we leverage a class of RL algorithms termed Y-wise Affine Neural Network (YANN)- RL, which we have developed in our prior work (Braniff and Tian, 2025a). By strategically initializing actor and critic networks YANN-RL ",
+  "q": "all:%22model%20predictive%20control%22%2"
+ },
+ {
+  "title": "A Scalable Learned Iterative Solver for Nonlinear MPC via Temporal Decomposition",
+  "year": "2026",
+  "id": "2610.13480v1",
+  "summary": "Nonlinear model predictive control (NMPC) can be applied to large nonlinear systems with complex objectives while enforcing constraints, but the cost of solving the underlying optimization problems limits real-time application for systems with fast dynamics or many states. Neural networks can reduce this online cost by approximating the control law, but may violate constraints and typically require many precomputed optimizer solutions for training. The learning-based iterative solver for constrained optimization (LISCO) instead learns to predict primal-dual steps toward satisfaction of the Kar",
+  "q": "all:%22model%20predictive%20control%22%2"
+ },
+ {
+  "title": "Performance guaranteed MPC Policy Approximation via Cost Guided Learning",
+  "year": "2026",
+  "id": "2605.06448v1",
+  "summary": "Model predictive control (MPC) is widely used in industries but implementing it poses challenges due to hardware or time constraints. A promising solution is to approximate the MPC policy using function approximators like neural networks. Existing methods focus on minimizing the error between the approximators outputs and the MPC optimal control actions on training data, which is called error guided learning approach in this paper. However, the goals of control law design is not to minimize the fitting error but to minimize the operation cost. This paper proposes a novel cost-guided learning a",
+  "q": "all:%22model%20predictive%20control%22%2"
+ },
+ {
+  "title": "Sample-Efficient Reinforcement Learning of Koopman eNMPC",
+  "year": "2025",
+  "id": "2503.18787v2",
+  "summary": "Reinforcement learning (RL) can be used to tune data-driven (economic) nonlinear model predictive controllers ((e)NMPCs) for optimal performance in a specific control task by optimizing the dynamic model or parameters in the policy's objective function or constraints, such as state bounds. However, the sample efficiency of RL is crucial, and to improve it, we combine a model-based RL algorithm with our published method that turns Koopman (e)NMPCs into automatically differentiable policies. We apply our approach to an eNMPC case study of a continuous stirred-tank reactor (CSTR) model from the l",
+  "q": "all:%22model%20predictive%20control%22%2"
+ },
+ {
+  "title": "High-Dimensional Operator Learning for Molecular Density Functional Theory",
+  "year": "2024",
+  "id": "2411.03698v1",
+  "summary": "Classical density functional theory (cDFT) provides a systematic approach to predict the structure and thermodynamic properties of chemical systems through the single-molecule density profiles. Whereas the statistical-mechanical framework is theoretically rigorous, its practical applications are often constrained by challenges in formulating a reliable free-energy functional and the complexity of solving multidimensional integro-differential equations. In this work, we established an optimized operator learning method that effectively separates the high-dimensional molecular density profile in",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "ArGEnT: Arbitrary Geometry-encoded Transformer for Operator Learning",
+  "year": "2026",
+  "id": "2602.11626v3",
+  "summary": "Learning solution operators on arbitrary geometries remains a central challenge in scientific machine learning, especially for many-query simulation, physics-informed learning, and evolving geometries requiring accurate, geometry-aware predictions at arbitrary spatial locations. Existing operator-learning methods often rely on structured discretizations, explicit geometry parameterizations, or point-cloud formulations that couple geometric representation with solution-query sampling, limiting flexibility on irregular and non-parameterized domains. We propose the Arbitrary Geometry-encoded Tran",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "Stochastic Operator Learning for Chemistry in Non-Equilibrium Flows",
+  "year": "2024",
+  "id": "2410.12925v1",
+  "summary": "This work presents a novel framework for physically consistent model error characterization and operator learning for reduced-order models of non-equilibrium chemical kinetics. By leveraging the Bayesian framework, we identify and infer sources of model and parametric uncertainty within the Coarse-Graining Methodology across a range of initial conditions. The model error is embedded into the chemical kinetics model to ensure that its propagation to quantities of interest remains physically consistent. For operator learning, we develop a methodology that separates time dynamics from other input",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "Thermochemically Constrained Multiscale Laplace Neural Operator to Learn Stiff Chemical Kinetics with Conditional Diffusion Model Sampling",
+  "year": "2026",
+  "id": "2610.20643v1",
+  "summary": "Stiff chemical kinetics is a major computational bottleneck in reacting-flow simulations, while data-driven solvers remain sensitive to training-state coverage and chemical dynamics. This work combines conditional diffusion sampling with a thermochemically constrained multiscale Laplace neural operator (TC-MLNO) for chemistry ODE integration. The diffusion model learns the equivalence-ratio-conditioned joint distribution of temperature and species from low-dimensional flame data, augmenting the state space without independent perturbations. TC-MLNO represents transient, non-periodic responses ",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "V2Rho-FNO: Fourier Neural Operator for Electronic Density Prediction",
+  "year": "2026",
+  "id": "2603.15669v1",
+  "summary": "Density functional theory (DFT) is a cornerstone of computational chemistry and materials science, but its computational cost limits its use in large-scale and high-throughput applications. While machine learning has accelerated energy prediction for specific molecular classes, transferable prediction of electron density across diverse chemical spaces remains challenging. Here, we present a universal framework based on Fourier Neural Operators (FNOs) that directly learns the mapping from external potentials to electron density distributions. Unlike conventional approaches that rely on explicit",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "AMORE: Adaptive Multi-Output Operator Network for Stiff Chemical Kinetics",
+  "year": "2025",
+  "id": "2510.12999v2",
+  "summary": "Time integration of stiff systems is a primary source of computational cost in combustion, hypersonics, and other reactive transport systems. This stiffness can introduce time scales significantly smaller than those associated with other physical processes, requiring extremely small time steps in explicit schemes or computationally intensive implicit methods. Consequently, strategies to alleviate challenges posed by stiffness are important. While neural operators (DeepONets) can act as surrogates for stiff kinetics, a reliable operator learning strategy is required to appropriately account for",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "Integration of physics-informed operator learning and finite element method for parametric learning of partial differential equations",
+  "year": "2024",
+  "id": "2401.02363v1",
+  "summary": "We present a method that employs physics-informed deep learning techniques for parametrically solving partial differential equations. The focus is on the steady-state heat equations within heterogeneous solids exhibiting significant phase contrast. Similar equations manifest in diverse applications like chemical diffusion, electrostatics, and Darcy flow. The neural network aims to establish the link between the complex thermal conductivity profiles and temperature distributions, as well as heat flux components within the microstructure, under fixed boundary conditions. A distinctive aspect is ",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "COMPOL: A Unified Neural Operator Framework for Scalable Multi-Physics Simulations",
+  "year": "2025",
+  "id": "2501.17296v4",
+  "summary": "Multiphysics simulations play an essential role in accurately modeling complex interactions across diverse scientific and engineering domains Although neural operators especially the Fourier Neural Operator FNO have significantly improved computational efficiency they often fail to effectively capture intricate correlations inherent in coupled physical processes To address this limitation we introduce COMPOL a novel coupled multiphysics operator learning framework COMPOL extends conventional operator architectures by incorporating sophisticated recurrent and attentionbased aggregation mechanis",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "Helix-FNO: Spectral-Domain Operator Learning Coupled with a High-Fidelity Mechanistic Model for Fast Surrogate Simulation",
+  "year": "2026",
+  "id": "2609.22129v1",
+  "summary": "Mechanistic simulation models of full-scale treatment processes remain the only trustworthy, extrapolative description of the underlying physico-chemical dynamics, yet their runtime is far too slow to support the thousands of forward evaluations that a modern decision engine requires at a 5-minute decision cadence. The standard remedy-surrogate modelling-often produces a network that learns a single solution for a single configuration, so it generalises poorly to new influent profiles, control settings or plant layouts. This paper presents Helix-FNO, a teacher-student architecture that couples",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "On the influence of over-parameterization in manifold based surrogates and deep neural operators",
+  "year": "2022",
+  "id": "2203.05071v1",
+  "summary": "Constructing accurate and generalizable approximators for complex physico-chemical processes exhibiting highly non-smooth dynamics is challenging. In this work, we propose new developments and perform comparisons for two promising approaches: manifold-based polynomial chaos expansion (m-PCE) and the deep neural operator (DeepONet), and we examine the effect of over-parameterization on generalization. We demonstrate the performance of these methods in terms of generalization accuracy by solving the 2D time-dependent Brusselator reaction-diffusion system with uncertainty sources, modeling an aut",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "Learning Stiff Dynamical Operators: Scaling, Fast-Slow Excitation, and Eigen-Consistent Neural Models",
+  "year": "2026",
+  "id": "2601.01632v3",
+  "summary": "Stiff dynamical systems represent a central challenge in multi scale modeling across combustion, chemical kinetics, and nonlinear dynamical systems. Neural operator learning has recently emerged as a promising approach to approximate dynamical generators from data, yet stiffness imposes severe obstacles: training errors concentrate on slow manifold states, collapse of fast dynamics occurs, and the learned operator may fail to reproduce the true eigenstructure. We demonstrate three key advances enabling accurate learning of stiff operators and preserving spectral fidelity: (i) stiffness aware s",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "Deep Learning-based Surrogate Modelling of the LOD Method for Multiscale Problems",
+  "year": "2026",
+  "id": "2607.12570v1",
+  "summary": "Multiscale problems are notoriously difficult to tackle using traditional numerical methods, as accurately resolving fine-scale features often requires prohibitively fine discretizations. This challenge is particularly pronounced in applications such as materials science, fluid dynamics, climate systems, chemical processes, and complex networks. Recent neural operator models provide a promising data-driven alternative, but frequently struggle to achieve sufficient accuracy in the presence of strongly heterogeneous or oscillatory coefficients. In this work, we focus on the solution of elliptic ",
+  "q": "all:%22operator%20learning%22%20AND%20al"
+ },
+ {
+  "title": "Hybrid Machine Learning Modeling of Engineering Systems -- A Probabilistic Perspective Tested on a Multiphase Flow Modeling Case Study",
+  "year": "2022",
+  "id": "2205.09196v1",
+  "summary": "To operate process engineering systems in a safe and reliable manner, predictive models are often used in decision making. In many cases, these are mechanistic first principles models which aim to accurately describe the process. In practice, the parameters of these models need to be tuned to the process conditions at hand. If the conditions change, which is common in practice, the model becomes inaccurate and needs to be re-tuned. In this paper, we propose a hybrid modeling machine learning framework that allows tuning first principles models to process conditions using two different types of",
+  "q": "all:%22hybrid%20model%22%20AND%20all:%22"
+ }
+]

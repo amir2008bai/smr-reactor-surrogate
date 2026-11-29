@@ -1,0 +1,482 @@
+[
+ {
+  "title": "Surrogate-Based Optimization Techniques for Process Systems Engineering",
+  "year": "2024",
+  "id": "2412.13948v1",
+  "summary": "Optimization plays an important role in chemical engineering, impacting cost-effectiveness, resource utilization, product quality, and process sustainability metrics. This chapter broadly focuses on data-driven optimization, particularly, on model-based derivative-free techniques, also known as surrogate-based optimization. The chapter introduces readers to the theory and practical considerations of various algorithms, complemented by a performance assessment across multiple dimensions, test functions, and two chemical engineering case studies: a stochastic high-dimensional reactor control study and a low-dimensional constrained stochastic reactor optimization study. This assessment sheds li"
+ },
+ {
+  "title": "Feasible Path SQP Algorithm for Simulation-based Optimization Surrogated with Differentiable Machine Learning Models",
+  "year": "2025",
+  "id": "2501.17495v1",
+  "summary": "With the development of artificial intelligence, simulation-based optimization problems, which present a significant challenge in the process systems engineering community, are increasingly being addressed with the surrogate-based framework. In this work, we propose a deterministic algorithm framework based on feasible path sequential quadratic programming for optimizing differentiable machine learning models embedded problems. The proposed framework effectively addresses two key challenges: (i) achieving the computation of first- and second-order derivatives of machine learning models' outputs with respect to inputs; and (ii) by introducing the feasible path method, the massive intermediate"
+ },
+ {
+  "title": "Taking the human out of decomposition-based optimization via artificial intelligence: Part II. Learning to initialize",
+  "year": "2023",
+  "id": "2310.07082v1",
+  "summary": "The repeated solution of large-scale optimization problems arises frequently in process systems engineering tasks. Decomposition-based solution methods have been widely used to reduce the corresponding computational time, yet their implementation has multiple steps that are difficult to configure. We propose a machine learning approach to learn the optimal initialization of such algorithms which minimizes the computational time. Active and supervised learning is used to learn a surrogate model that predicts the computational performance for a given initialization. We apply this approach to the initialization of Generalized Benders Decomposition for the solution of mixed integer model predict"
+ },
+ {
+  "title": "Differentiable Hybrid Modelling for Learning and Optimising Chemical Transport Processes from Experimental Data",
+  "year": "2026",
+  "id": "2609.04011v2",
+  "summary": "Transport models underpin the design and optimisation of chemical processes, yet their constitutive laws are typically hand-picked, their experimental initial conditions are assumed exact, and their computational cost restricts optimisation to a handful of process variables. Here we introduce a differentiable hybrid modelling framework that embeds neural networks within a GPU-accelerated population balance equation solver to discover constitutive laws and assimilate initial conditions directly from experimental crystallisation data. Using thirteen real experiments with multi-dimensional size and shape measurements, we show that treating measured initial conditions as exact yields a physicall"
+ },
+ {
+  "title": "Strongly Interacting Matter at Finite Chemical Potential : Hybrid Model Approach",
+  "year": "2012",
+  "id": "1209.6136v2",
+  "summary": "Search for a proper and realistic equation of state (EOS) for strongly interacting matter used in the study of the QCD phase diagram still appears as a challenging problem. Recently, we constructed a hybrid model description for the quark gluon plasma (QGP) as well as hadron gas (HG) phases where we used an excluded volume model for HG and a thermodynamically consistent quasiparticle model for the QGP phase. The hybrid model suitably describes the recent lattice results of various thermodynamical as well as transport properties of the QCD matter at zero baryon chemical potential ($μ_{B}$). In this paper, we extend our investigations further in obtaining the properties of QCD matter at finite"
+ },
+ {
+  "title": "Stellar Migration and Chemical Enrichment in the Milky Way Disc: A Hybrid Model",
+  "year": "2021",
+  "id": "2103.09838v1",
+  "summary": "We develop a hybrid model of galactic chemical evolution that combines a multi-ring computation of chemical enrichment with a prescription for stellar migration and the vertical distribution of stellar populations informed by a cosmological hydrodynamic disc galaxy simulation. Our fiducial model adopts empirically motivated forms of the star formation law and star formation history, with a gradient in outflow mass loading tuned to reproduce the observed metallicity gradient. With this approach, the model reproduces many of the striking qualitative features of the Milky Way disc's abundance structure: (i) the dependence of the [O/Fe]-[Fe/H] distribution on radius $R_\\text{gal}$ and midplane d"
+ },
+ {
+  "title": "Dynamic Hybrid Modeling: Incremental Identification and Model Predictive Control",
+  "year": "2025",
+  "id": "2506.18344v2",
+  "summary": "Mathematical models are crucial for optimizing and controlling chemical processes, yet they often face significant limitations in terms of computational time, algorithm complexity, and development costs. Hybrid models, which combine mechanistic models with data-driven models (i.e. models derived via the application of machine learning to experimental data), have emerged as a promising solution to these challenges. However, the identification of dynamic hybrid models remains difficult due to the need to integrate data-driven models within mechanistic model structures. We present an incremental identification approach for dynamic hybrid models that decouples the mechanistic and data-driven com"
+ },
+ {
+  "title": "Comment on: Doubly hybrid density functional xDH-PBE0 from a parameter-free global hybrid model PBE0 (J. Chem. Phys. 136, 174103 (2012))",
+  "year": "2015",
+  "id": "1510.06019v1",
+  "summary": "We have compared the performance of Grimme style DH/DSD and Zhang-Xu-Goddard type xDH/xDSD forms for double hybrids. In the DH and DSD forms, KS orbitals with elevated HF exchange and damped DFT correlation are used, while in the xDH and xDSD forms, the KS orbitals are obtained from a conventional hybrid functional with undamped DFT correlation. Generally, the difference in performance between DSD and xDSD functionals is small, slightly favoring xDSD. Augmentation of the xDH form with either same-spin MP2 correlation or a dispersion correction markedly improves performance. Best xDSD results appear to be obtained for orbitals obtained with `exact exchange' fractions in the 50-70% range. The "
+ },
+ {
+  "title": "Introducing Hybrid Modeling with Time-series-Transformers: A Comparative Study of Series and Parallel Approach in Batch Crystallization",
+  "year": "2023",
+  "id": "2308.05749v1",
+  "summary": "Most existing digital twins rely on data-driven black-box models, predominantly using deep neural recurrent, and convolutional neural networks (DNNs, RNNs, and CNNs) to capture the dynamics of chemical systems. However, these models have not seen the light of day, given the hesitance of directly deploying a black-box tool in practice due to safety and operational issues. To tackle this conundrum, hybrid models combining first-principles physics-based dynamics with machine learning (ML) models have increased in popularity as they are considered a 'best of both worlds' approach. That said, existing simple DNN models are not adept at long-term time-series predictions and utilizing contextual in"
+ },
+ {
+  "title": "Hybrid Semantic Recommender System for Chemical Compounds",
+  "year": "2020",
+  "id": "2001.07440v1",
+  "summary": "Recommending Chemical Compounds of interest to a particular researcher is a poorly explored field. The few existent datasets with information about the preferences of the researchers use implicit feedback. The lack of Recommender Systems in this particular field presents a challenge for the development of new recommendations models. In this work, we propose a Hybrid recommender model for recommending Chemical Compounds. The model integrates collaborative-filtering algorithms for implicit feedback (Alternating Least Squares (ALS) and Bayesian Personalized Ranking(BPR)) and semantic similarity between the Chemical Compounds in the ChEBI ontology (ONTO). We evaluated the model in an implicit da"
+ },
+ {
+  "title": "Chemical and thermal freeze-out of identified hadrons at the LHC",
+  "year": "2015",
+  "id": "1509.03450v1",
+  "summary": "This proceeding briefly summarizes our recent VISHNU hybrid model investigations on the chemical and thermal freeze-out of various hadrons species in 2.76 A TeV Pb+Pb collisions. Detailed analysis on the evolution of particle yields and the last elastic collisions distributions during the hadronic evolution reveals that the two multi-strange hadrons, $Ξ$ and $Ω$, experience early chemical and thermal freeze-out when compared with other hadron species."
+ },
+ {
+  "title": "Modeling of chemical reaction systems with detailed balance using gradient structures",
+  "year": "2020",
+  "id": "2004.02831v1",
+  "summary": "We consider various modeling levels for spatially homogeneous chemical reaction systems, namely the chemical master equation, the chemical Langevin dynamics, and the reaction-rate equation. Throughout we restrict our study to the case where the microscopic system satisfies the detailed-balance condition. The latter allows us to enrich the systems with a gradient structure, i.e. the evolution is given by a gradient-flow equation. We present the arising links between the associated gradient structures that are driven by the relative entropy of the detailed-balance steady state. The limit of large volumes is studied in the sense of evolutionary $Γ$-convergence of gradient flows. Moreover, we us"
+ },
+ {
+  "title": "QCD Phase Transition in a new Hybrid Model Formulation",
+  "year": "2013",
+  "id": "1302.1991v1",
+  "summary": "Search of a proper and realistic equations of state (EOS) for strongly interacting matter used in the study of QCD phase diagram still appears as a challenging task. Recently, we have constructed a hybrid model description for the quark gluon plasma (QGP) as well as hadron gas (HG) phases where we use a new excluded-volume model for HG and a thermodynamically-consistent quasiparticle model for the QGP phase. We attempt to use them to get a QCD phase boundary and a critical point. We test our hybrid model by reproducing the entire lattice QCD data for strongly interacting matter at zero baryon chemical potential ($μ_{B}$)and predict the results at finite $μ_{B}$ and $T$."
+ },
+ {
+  "title": "A Machine Learning Approach to Adaptive Covariance Localization",
+  "year": "2018",
+  "id": "1801.00548v3",
+  "summary": "Data assimilation plays a key role in large-scale atmospheric weather forecasting, where the state of the physical system is estimated from model outputs and observations, and is then used as initial condition to produce accurate future forecasts. The Ensemble Kalman Filter (EnKF) provides a practical implementation of the statistical solution of the data assimilation problem and has gained wide popularity as. This success can be attributed to its simple formulation and ease of implementation. EnKF is a Monte-Carlo algorithm that solves the data assimilation problem by sampling the probability distributions involved in Bayes theorem. Because of this, all flavors of EnKF are fundamentally pro"
+ },
+ {
+  "title": "A Hybrid Intelligent Framework for Uncertainty-Aware Condition Monitoring of Industrial Systems",
+  "year": "2026",
+  "id": "2604.09932v1",
+  "summary": "Hybrid approaches that combine data-driven learning with physics-based insight have shown promise for improving the reliability of industrial condition monitoring. This work develops a hybrid condition monitoring framework that integrates primary sensor measurements, lagged temporal features, and physics-informed residuals derived from nominal surrogate models. Two hybrid integration strategies are examined. The first is a feature-level fusion approach that augments the input space with residual and temporal information. The second is a model-level ensemble approach in which machine learning classifiers trained on different feature types are combined at the decision level. Both hybrid approa"
+ },
+ {
+  "title": "Operator-based machine learning framework for generalizable prediction of unsteady treatment dynamics in stormwater infrastructure",
+  "year": "2025",
+  "id": "2507.04682v1",
+  "summary": "Stormwater infrastructures are decentralized urban water-management systems that face highly unsteady hydraulic and pollutant loadings from episodic rainfall-runoff events. Accurately evaluating their in-situ treatment performance is essential for cost-effective design and planning. Traditional lumped dynamic models (e.g., continuously stirred tank reactor, CSTR) are computationally efficient but oversimplify transport and reaction processes, limiting predictive accuracy and insight. Computational fluid dynamics (CFD) resolves detailed turbulent transport and pollutant fate physics but incurs prohibitive computational cost for unsteady and long-term simulations. To address these limitations,"
+ },
+ {
+  "title": "Quantum Computing Assisted Deep Learning for Fault Detection and Diagnosis in Industrial Process Systems",
+  "year": "2020",
+  "id": "2003.00264v2",
+  "summary": "Quantum computing (QC) and deep learning techniques have attracted widespread attention in the recent years. This paper proposes QC-based deep learning methods for fault diagnosis that exploit their unique capabilities to overcome the computational challenges faced by conventional data-driven approaches performed on classical computers. Deep belief networks are integrated into the proposed fault diagnosis model and are used to extract features at different levels for normal and faulty process operations. The QC-based fault diagnosis model uses a quantum computing assisted generative training process followed by discriminative training to address the shortcomings of classical algorithms. To d"
+ },
+ {
+  "title": "A Scalable Learned Iterative Solver for Nonlinear MPC via Temporal Decomposition",
+  "year": "2026",
+  "id": "2610.13480v1",
+  "summary": "Nonlinear model predictive control (NMPC) can be applied to large nonlinear systems with complex objectives while enforcing constraints, but the cost of solving the underlying optimization problems limits real-time application for systems with fast dynamics or many states. Neural networks can reduce this online cost by approximating the control law, but may violate constraints and typically require many precomputed optimizer solutions for training. The learning-based iterative solver for constrained optimization (LISCO) instead learns to predict primal-dual steps toward satisfaction of the Karush-Kuhn-Tucker (KKT) conditions through self-supervised training without precomputed solutions, but"
+ },
+ {
+  "title": "Trustworthy AI for Process Automation on a Chylla-Haase Polymerization Reactor",
+  "year": "2021",
+  "id": "2108.13381v1",
+  "summary": "In this paper, genetic programming reinforcement learning (GPRL) is utilized to generate human-interpretable control policies for a Chylla-Haase polymerization reactor. Such continuously stirred tank reactors (CSTRs) with jacket cooling are widely used in the chemical industry, in the production of fine chemicals, pigments, polymers, and medical products. Despite appearing rather simple, controlling CSTRs in real-world applications is quite a challenging problem to tackle. GPRL utilizes already existing data from the reactor and generates fully automatically a set of optimized simplistic control strategies, so-called policies, the domain expert can choose from. Note that these policies are w"
+ },
+ {
+  "title": "Physics-Informed Neural Networks with Hard Linear Equality Constraints",
+  "year": "2024",
+  "id": "2402.07251v1",
+  "summary": "Surrogate modeling is used to replace computationally expensive simulations. Neural networks have been widely applied as surrogate models that enable efficient evaluations over complex physical systems. Despite this, neural networks are data-driven models and devoid of any physics. The incorporation of physics into neural networks can improve generalization and data efficiency. The physics-informed neural network (PINN) is an approach to leverage known physical constraints present in the data, but it cannot strictly satisfy them in the predictions. This work proposes a novel physics-informed neural network, KKT-hPINN, which rigorously guarantees hard linear equality constraints through proje"
+ },
+ {
+  "title": "Sample-Efficient Reinforcement Learning of Koopman eNMPC",
+  "year": "2025",
+  "id": "2503.18787v2",
+  "summary": "Reinforcement learning (RL) can be used to tune data-driven (economic) nonlinear model predictive controllers ((e)NMPCs) for optimal performance in a specific control task by optimizing the dynamic model or parameters in the policy's objective function or constraints, such as state bounds. However, the sample efficiency of RL is crucial, and to improve it, we combine a model-based RL algorithm with our published method that turns Koopman (e)NMPCs into automatically differentiable policies. We apply our approach to an eNMPC case study of a continuous stirred-tank reactor (CSTR) model from the literature. The approach outperforms benchmark methods, i.e., data-driven eNMPCs using models based o"
+ },
+ {
+  "title": "Task-optimal data-driven surrogate models for eNMPC via differentiable simulation and optimization",
+  "year": "2024",
+  "id": "2403.14425v3",
+  "summary": "Mechanistic dynamic process models may be too computationally expensive to be usable as part of a real-time capable predictive controller. We present a method for end-to-end learning of Koopman surrogate models for optimal performance in a specific control task. In contrast to previous contributions that employ standard reinforcement learning (RL) algorithms, we use a training algorithm that exploits the differentiability of environments based on mechanistic simulation models to aid the policy optimization. We evaluate the performance of our method by comparing it to that of other training algorithms on an existing economic nonlinear model predictive control (eNMPC) case study of a continuou"
+ },
+ {
+  "title": "PL-KKT-hPINN: Enforcing Nonlinear Equality Constraints on Neural Networks via Piecewise-Linear Projection",
+  "year": "2026",
+  "id": "2606.10682v1",
+  "summary": "While physics-informed neural networks (PINNs) have shown strong potential for process modeling, physical equations are only enforced as soft constraints during training, and thus, they do not guarantee constraint satisfaction at inference. We propose a framework, called piecewise-linear Karush--Kuhn--Tucker hard-constrained PINNs (PL-KKT-hPINNs), that strictly enforces nonlinear equality constraints through piecewise-linear projection. This extends the KKT-hPINN framewor, which exactly enforces linear equalities through the Karush--Kuhn--Tucker (KKT) conditions associated with orthogonally projecting neural network outputs onto the constraint feasible region. The method is demonstrated on a"
+ },
+ {
+  "title": "Deep Anomaly Detection on Tennessee Eastman Process Data",
+  "year": "2023",
+  "id": "2303.05904v1",
+  "summary": "This paper provides the first comprehensive evaluation and analysis of modern (deep-learning) unsupervised anomaly detection methods for chemical process data. We focus on the Tennessee Eastman process dataset, which has been a standard litmus test to benchmark anomaly detection methods for nearly three decades. Our extensive study will facilitate choosing appropriate anomaly detection methods in industrial applications."
+ },
+ {
+  "title": "Adversarial Attacks and Defenses in Fault Detection and Diagnosis: A Comprehensive Benchmark on the Tennessee Eastman Process",
+  "year": "2024",
+  "id": "2403.13502v4",
+  "summary": "Integrating machine learning into Automated Control Systems (ACS) enhances decision-making in industrial process management. One of the limitations to the widespread adoption of these technologies in industry is the vulnerability of neural networks to adversarial attacks. This study explores the threats in deploying deep learning models for fault diagnosis in ACS using the Tennessee Eastman Process dataset. By evaluating three neural networks with different architectures, we subject them to six types of adversarial attacks and explore five different defense methods. Our results highlight the strong vulnerability of models to adversarial samples and the varying effectiveness of defense strate"
+ },
+ {
+  "title": "Three-layer deep learning network random trees for fault detection in chemical production process",
+  "year": "2024",
+  "id": "2405.00311v3",
+  "summary": "With the development of technology, the chemical production process is becoming increasingly complex and large-scale, making fault detection particularly important. However, current detective methods struggle to address the complexities of large-scale production processes. In this paper, we integrate the strengths of deep learning and machine learning technologies, combining the advantages of bidirectional long and short-term memory neural networks, fully connected neural networks, and the extra trees algorithm to propose a novel fault detection model named three-layer deep learning network random trees (TDLN-trees). First, the deep learning component extracts temporal features from industri"
+ },
+ {
+  "title": "Explainability: Relevance based Dynamic Deep Learning Algorithm for Fault Detection and Diagnosis in Chemical Processes",
+  "year": "2021",
+  "id": "2103.12222v1",
+  "summary": "The focus of this work is on Statistical Process Control (SPC) of a manufacturing process based on available measurements. Two important applications of SPC in industrial settings are fault detection and diagnosis (FDD). In this work a deep learning (DL) based methodology is proposed for FDD. We investigate the application of an explainability concept to enhance the FDD accuracy of a deep neural network model trained with a data set of relatively small number of samples. The explainability is quantified by a novel relevance measure of input variables that is calculated from a Layerwise Relevance Propagation (LRP) algorithm. It is shown that the relevances can be used to discard redundant inp"
+ },
+ {
+  "title": "Unknown Health States Recognition With Collective Decision Based Deep Learning Networks In Predictive Maintenance Applications",
+  "year": "2023",
+  "id": "2310.17670v1",
+  "summary": "At present, decision making solutions developed based on deep learning (DL) models have received extensive attention in predictive maintenance (PM) applications along with the rapid improvement of computing power. Relying on the superior properties of shared weights and spatial pooling, Convolutional Neural Network (CNN) can learn effective representations of health states from industrial data. Many developed CNN-based schemes, such as advanced CNNs that introduce residual learning and multi-scale learning, have shown good performance in health state recognition tasks under the assumption that all the classes are known. However, these schemes have no ability to deal with new abnormal samples"
+ },
+ {
+  "title": "Autoencoder-assisted Feature Ensemble Net for Incipient Faults",
+  "year": "2024",
+  "id": "2404.13941v1",
+  "summary": "Deep learning has shown the great power in the field of fault detection. However, for incipient faults with tiny amplitude, the detection performance of the current deep learning networks (DLNs) is not satisfactory. Even if prior information about the faults is utilized, DLNs can't successfully detect faults 3, 9 and 15 in Tennessee Eastman process (TEP). These faults are notoriously difficult to detect, lacking effective detection technologies in the field of fault detection. In this work, we propose Autoencoder-assisted Feature Ensemble Net (AE-FENet): a deep feature ensemble framework that uses the unsupervised autoencoder to conduct the feature transformation. Compared with the principle"
+ },
+ {
+  "title": "Fault Detection and Identification using Bayesian Recurrent Neural Networks",
+  "year": "2019",
+  "id": "1911.04386v2",
+  "summary": "In processing and manufacturing industries, there has been a large push to produce higher quality products and ensure maximum efficiency of processes. This requires approaches to effectively detect and resolve disturbances to ensure optimal operations. While the control system can compensate for many types of disturbances, there are changes to the process which it still cannot handle adequately. It is therefore important to further develop monitoring systems to effectively detect and identify those faults such that they can be quickly resolved by operators. In this paper, a novel probabilistic fault detection and identification method is proposed which adopts a newly developed deep learning "
+ },
+ {
+  "title": "Intelligent Condition Monitoring of Industrial Plants: An Overview of Methodologies and Uncertainty Management Strategies",
+  "year": "2024",
+  "id": "2401.10266v3",
+  "summary": "Condition monitoring is essential for ensuring the safety, reliability, and efficiency of modern industrial systems. With the increasing complexity of industrial processes, artificial intelligence (AI) has emerged as a powerful tool for fault detection and diagnosis, attracting growing interest from both academia and industry. This paper provides a comprehensive overview of intelligent condition monitoring methods, with a particular emphasis on chemical plants and the widely used Tennessee Eastman Process (TEP) benchmark. State-of-the-art machine learning (ML) and deep learning (DL) algorithms are reviewed, highlighting their strengths, limitations, and applicability to industrial fault dete"
+ },
+ {
+  "title": "Alarm-Based Root Cause Analysis in Industrial Processes Using Deep Learning",
+  "year": "2022",
+  "id": "2203.11321v1",
+  "summary": "Alarm management systems have become indispensable in modern industry. Alarms inform the operator of abnormal situations, particularly in the case of equipment failures. Due to the interconnections between various parts of the system, each fault can affect other sections of the system operating normally. As a result, the fault propagates through faultless devices, increasing the number of alarms. Hence, the timely detection of the major fault that triggered the alarm by the operator can prevent the following consequences. However, due to the complexity of the system, it is often impossible to find precise relations between the underlying fault and the alarms. As a result, the operator needs "
+ },
+ {
+  "title": "Machine Learning-Assisted Surrogate Modeling with Multi-Objective Optimization and Decision-Making of a Steam Methane Reforming Reactor",
+  "year": "2025",
+  "id": "2507.07641v1",
+  "summary": "This study presents an integrated modeling and optimization framework for a steam methane reforming (SMR) reactor, combining a mathematical model, artificial neural network (ANN)-based hybrid modeling, advanced multi-objective optimization (MOO) and multi-criteria decision-making (MCDM) techniques. A one-dimensional fixed-bed reactor model accounting for internal mass transfer resistance was employed to simulate reactor performance. To reduce the high computational cost of the mathematical model, a hybrid ANN surrogate was constructed, achieving a 93.8% reduction in average simulation time while maintaining high predictive accuracy. The hybrid model was then embedded into three MOO scenarios"
+ },
+ {
+  "title": "Bridging Equilibrium and Kinetics Prediction with a Data-Weighted Neural Network Model of Methane Steam Reforming",
+  "year": "2025",
+  "id": "2506.17224v1",
+  "summary": "Hydrogen's role is growing as an energy carrier, increasing the need for efficient production, with methane steam reforming being the most widely used technique. This process is crucial for applications like fuel cells, where hydrogen is converted into electricity, pushing for reactor miniaturization and optimized process control through numerical simulations. Existing models typically address either kinetic or equilibrium regimes, limiting their applicability. Here we show a surrogate model capable of unifying both regimes. An artificial neural network trained on a comprehensive dataset that includes experimental data from kinetic and equilibrium experiments, interpolated data, and theoreti"
+ },
+ {
+  "title": "Process flowsheet optimization with surrogate and implicit formulations of a Gibbs reactor",
+  "year": "2023",
+  "id": "2310.09307v2",
+  "summary": "Alternative formulations for the optimization of chemical process flowsheets are presented that leverage surrogate models and implicit functions to replace and remove, respectively, the algebraic equations that describe a difficult-to-converge Gibbs reactor unit operation. Convergence reliability, solve time, and solution quality of an optimization problem are compared among full-space, ALAMO surrogate, neural network surrogate, and implicit function formulations. Both surrogate and implicit formulations lead to better convergence reliability, with low sensitivity to process parameters. The surrogate formulations are faster at the cost of minor solution error, while the implicit formulation "
+ },
+ {
+  "title": "Locally Convex Global Loss Network for Decision-Focused Learning",
+  "year": "2024",
+  "id": "2403.01875v4",
+  "summary": "In decision-making problems under uncertainty, predicting unknown parameters is often considered independent of the optimization part. Decision-focused learning (DFL) is a task-oriented framework that integrates prediction and optimization by adapting the predictive model to give better decisions for the corresponding task. Here, an inevitable challenge arises when computing the gradients of the optimal decision with respect to the parameters. Existing research copes with this issue by smoothly reforming surrogate optimization or constructing surrogate loss functions that mimic task loss. However, they are applied to restricted optimization domains. In this paper, we propose Locally Convex G"
+ },
+ {
+  "title": "Superstructure Optimization with Embedded Neural Networks for Sustainable Aviation Fuel Production",
+  "year": "2025",
+  "id": "2509.09796v3",
+  "summary": "This study presents a multi-objective optimization framework for sustainable aviation fuel (SAF) production, integrating artificial neural networks (ANNs) within a mixed-integer quadratically constrained programming (MIQCP) formulation. By embedding data-driven surrogate models into the mathematical optimization structure, the proposed methodology addresses key limitations of conventional superstructure-based approaches, enabling simultaneous optimization of discrete process choices and continuous operating parameters. The framework captures variable input and output stream compositions, facilitating the joint optimization of target product composition and system design. Application to Fisch"
+ },
+ {
+  "title": "Towards Combining On-Off-Policy Methods for Real-World Applications",
+  "year": "2019",
+  "id": "1904.10642v1",
+  "summary": "In this paper, we point out a fundamental property of the objective in reinforcement learning, with which we can reformulate the policy gradient objective into a perceptron-like loss function, removing the need to distinguish between on and off policy training. Namely, we posit that it is sufficient to only update a policy $π$ for cases that satisfy the condition $A(\\fracπμ-1)\\leq0$, where $A$ is the advantage, and $μ$ is another policy. Furthermore, we show via theoretic derivation that a perceptron-like loss function matches the clipped surrogate objective for PPO. With our new formulation, the policies $π$ and $μ$ can be arbitrarily apart in theory, effectively enabling off-policy trainin"
+ },
+ {
+  "title": "PWLNet: A Framework for Linearized Neural Surrogates in Nonlinear Process Optimization",
+  "year": "2026",
+  "id": "2611.25969v1",
+  "summary": "Neural networks represent nonlinear process systems accurately, but embedding them in optimization is difficult because smooth activations introduce nonlinear, nonconvex constraints. PWLNet is a Python framework for building optimization-compatible neural surrogates through exact and piecewise-linear reformulations. It combines baseline and physics-informed training, optimization-aware pruning, and Pyomo embeddings based on ReLU mixed-integer linear models, exact tanh nonlinear models, PWL-tanh formulations, and binary-free SOSX branch-and-LP. PWL-native training uses the same activation in training and embedding, avoiding extra linearization error. It is evaluated on Boston housing, the Wil"
+ },
+ {
+  "title": "Bilevel optimisation with embedded neural networks: Application to scheduling and control integration",
+  "year": "2023",
+  "id": "2304.11244v2",
+  "summary": "Scheduling problems requires to explicitly account for control considerations in their optimisation. The literature proposes two traditional ways to solve this integrated problem: hierarchical and monolithic. The monolithic approach ignores the control level's objective and incorporates it as a constraint into the upper level at the cost of suboptimality. The hierarchical approach requires solving a mathematically complex bilevel problem with the scheduling acting as the leader and control as the follower. The linking variables between both levels belong to a small subset of scheduling and control decision variables. For this subset of variables, data-driven surrogate models have been used t"
+ },
+ {
+  "title": "Multi-fidelity Bayesian Optimization: A Review",
+  "year": "2023",
+  "id": "2311.13050v3",
+  "summary": "Resided at the intersection of multi-fidelity optimization (MFO) and Bayesian optimization (BO), MF BO has found a niche in solving expensive engineering design optimization problems, thanks to its advantages in incorporating physical and mathematical understandings of the problems, saving resources, addressing exploitation-exploration trade-off, considering uncertainty, and processing parallel computing. The increasing number of works dedicated to MF BO suggests the need for a comprehensive review of this advanced optimization technique. In this paper, we survey recent developments of two essential ingredients of MF BO: Gaussian process (GP) based MF surrogates and acquisition functions. We"
+ },
+ {
+  "title": "A Comprehensive Review of Large Language Models for Nanophotonics: From Surrogate Modeling to Autonomous Design",
+  "year": "2026",
+  "id": "2608.18279v3",
+  "summary": "Metasurfaces have revolutionized the development of photonic devices by enabling unprecedented precision in light manipulation. However, their design processes are often constrained by computationally expensive simulations and complex high-dimensional design spaces. Although deep learning has accelerated the design process by serving as a surrogate model, it remains constrained by task-specific architectures and lacks universal reasoning capabilities. This review surveys how Large Language Models (LLMs) are adding semantic interfaces, code generation, and tool orchestration to established numerical nanophotonic workflows. We first outline the development from classical neural networks to tra"
+ },
+ {
+  "title": "Machine Learning-Enabled Wireless Power Transfer: A Task-Oriented Review of Structural Optimization, State and Parameter Estimation, and Adaptive Control",
+  "year": "2026",
+  "id": "2610.30101v1",
+  "summary": "Wireless power transfer (WPT) systems must maintain efficient and safe energy delivery under variations in geometry, coupling, load, alignment, and operating conditions. Machine-learning methods are increasingly applied to accelerate structural design, estimate operating parameters and states, and support adaptive control and scheduling. This review develops a task-oriented framework organized around three interconnected domains: structural design and optimization, parameter and state estimation, and control and optimization. Supervised learning, reinforcement learning, and hybrid or physics-informed methods are compared in terms of data requirements, dependence on physical models, informati"
+ },
+ {
+  "title": "An Efficient Bayesian Framework for Inverse Problems via Optimization and Inversion: Surrogate Modeling, Parameter Inference, and Uncertainty Quantification",
+  "year": "2026",
+  "id": "2602.04537v1",
+  "summary": "The present paper proposes a Bayesian framework for inverse problems that seamlessly integrates optimization and inversion to enable rapid surrogate modeling, accurate parameter inference, and rigorous uncertainty quantification. Bayesian optimization is employed to adaptively construct accurate Gaussian process surrogate models using a minimal number of high-fidelity model evaluations, strategically focusing sampling in regions of high predictive uncertainty. The trained surrogate model is then leveraged within a Bayesian inversion scheme to infer optimal parameter values by combining prior knowledge with observed quantities of interest, resulting in posterior distributions that rigorously "
+ },
+ {
+  "title": "Optimizing Neural Network Surrogate Models: Application to Black Hole Merger Remnants",
+  "year": "2025",
+  "id": "2501.16462v2",
+  "summary": "Surrogate models of numerical relativity simulations of merging black holes provide the most accurate tools for gravitational-wave data analysis. Neural network-based surrogates promise evaluation speedups, but their accuracy relies on (often obscure) tuning of settings such as the network architecture, hyperparameters, and the size of the training dataset. We propose a systematic optimization strategy that formalizes setting choices and motivates the amount of training data required. We apply this strategy on NRSur7dq4Remnant, an existing surrogate model for the properties of the remnant of generically precessing binary black hole mergers and construct a neural network version, which we lab"
+ },
+ {
+  "title": "Modeling Hierarchical Spaces: A Review and Unified Framework for Surrogate-Based Architecture Design",
+  "year": "2025",
+  "id": "2506.22621v3",
+  "summary": "Simulation-based problems involving mixed-variable inputs frequently feature domains that are hierarchical, conditional, heterogeneous, or tree-structured. These characteristics pose challenges for data representation, modeling, and optimization. This paper reviews extensive literature on these structured input spaces and proposes a unified framework that generalizes existing approaches. In this framework, input variables may be continuous, integer, or categorical. A variable is described as meta if its value governs the presence of other decreed variables, enabling the modeling of conditional and hierarchical structures. We further introduce the concept of partially-decreed variables, whose"
+ },
+ {
+  "title": "Active-Learning-Driven Surrogate Modeling for Efficient Simulation of Parametric Nonlinear Systems",
+  "year": "2023",
+  "id": "2306.06174v1",
+  "summary": "When repeated evaluations for varying parameter configurations of a high-fidelity physical model are required, surrogate modeling techniques based on model order reduction are desired. In absence of the governing equations describing the dynamics, we need to construct the parametric reduced-order surrogate model in a non-intrusive fashion. In this setting, the usual residual-based error estimate for optimal parameter sampling associated with the reduced basis method is not directly available. Our work provides a non-intrusive optimality criterion to efficiently populate the parameter snapshots, thereby, enabling us to effectively construct a parametric surrogate model. We consider separate p"
+ },
+ {
+  "title": "Review of Learning-Assisted Power System Optimization",
+  "year": "2020",
+  "id": "2007.00210v2",
+  "summary": "With dramatic breakthroughs in recent years, machine learning is showing great potential to upgrade the toolbox for power system optimization. Understanding the strength and limitation of machine learning approaches is crucial to decide when and how to deploy them to boost the optimization performance. This paper pays special attention to the coordination between machine learning approaches and optimization models, and carefully evaluates how such data-driven analysis may improve the rule-based optimization. The typical references are selected and categorized into four groups: the boundary parameter improvement, the optimization option selection, the surrogate model, and the hybrid model. Th"
+ },
+ {
+  "title": "Digital Twin and Artificial Intelligence Incorporated With Surrogate Modeling for Hybrid and Sustainable Energy Systems",
+  "year": "2022",
+  "id": "2210.00073v1",
+  "summary": "Surrogate modeling has brought about a revolution in computation in the branches of science and engineering. Backed by Artificial Intelligence, a surrogate model can present highly accurate results with a significant reduction in computation time than computer simulation of actual models. Surrogate modeling techniques have found their use in numerous branches of science and engineering, energy system modeling being one of them. Since the idea of hybrid and sustainable energy systems is spreading rapidly in the modern world for the paradigm of the smart energy shift, researchers are exploring the future application of artificial intelligence-based surrogate modeling in analyzing and optimizin"
+ },
+ {
+  "title": "Landscape Analysis for Surrogate Models in the Evolutionary Black-Box Context",
+  "year": "2022",
+  "id": "2203.11315v2",
+  "summary": "Surrogate modeling has become a valuable technique for black-box optimization tasks with expensive evaluation of the objective function. In this paper, we investigate the relationship between the predictive accuracy of surrogate models and features of the black-box function landscape. We also study properties of features for landscape analysis in the context of different transformations and ways of selecting the input data. We perform the landscape analysis of a large set of data generated using runs of a surrogate-assisted version of the Covariance Matrix Adaptation Evolution Strategy on the noiseless part of the Comparing Continuous Optimisers benchmark function testbed."
+ },
+ {
+  "title": "Active Learning Enhanced Surrogate Modeling of Jet Engines in JuliaSim",
+  "year": "2025",
+  "id": "2501.07701v1",
+  "summary": "Surrogate models are effective tools for accelerated design of complex systems. The result of a design optimization procedure using surrogate models can be used to initialize an optimization routine using the full order system. High accuracy of the surrogate model can be advantageous for fast convergence. In this work, we present an active learning approach to produce a very high accuracy surrogate model of a turbofan jet engine, that demonstrates 0.1\\% relative error for all quantities of interest. We contrast this with a surrogate model produced using a more traditional brute-force data generation approach."
+ },
+ {
+  "title": "Data efficient surrogate modeling for engineering design: Ensemble-free batch mode deep active learning for regression",
+  "year": "2022",
+  "id": "2211.10360v2",
+  "summary": "High fidelity design evaluation processes such as Computational Fluid Dynamics and Finite Element Analysis are often replaced with data driven surrogates to reduce computational cost in engineering design optimization. However, building accurate surrogate models still requires a large number of expensive simulations. To address this challenge, we introduce epsilon HQS, a scalable active learning strategy that leverages a student teacher framework to train deep neural networks efficiently. Unlike Bayesian AL methods, which are computationally demanding with DNNs, epsilon HQS selectively queries informative samples to reduce labeling cost. Applied to CFD, FEA, and propeller design tasks, our m"
+ },
+ {
+  "title": "Deep Surrogate of Modular Multi Pump using Active Learning",
+  "year": "2022",
+  "id": "2208.02840v1",
+  "summary": "Due to the high cost and reliability of sensors, the designers of a pump reduce the needed number of sensors for the estimation of the feasible operating point as much as possible. The major challenge to obtain a good estimation is the low amount of data available. Using this amount of data, the performance of the estimation method is not enough to satisfy the client requests. To solve this problem of scarcity of data, getting high quality data is important to obtain a good estimation. Based on these considerations, we develop an active learning framework for estimating the operating point of a Modular Multi Pump used in energy field. In particular we focus on the estimation of the surge dis"
+ },
+ {
+  "title": "Adaptive quadrature schemes for Bayesian inference via active learning",
+  "year": "2020",
+  "id": "2006.00535v3",
+  "summary": "Numerical integration and emulation are fundamental topics across scientific fields. We propose novel adaptive quadrature schemes based on an active learning procedure. We consider an interpolative approach for building a surrogate posterior density, combining it with Monte Carlo sampling methods and other quadrature rules. The nodes of the quadrature are sequentially chosen by maximizing a suitable acquisition function, which takes into account the current approximation of the posterior and the positions of the nodes. This maximization does not require additional evaluations of the true posterior. We introduce two specific schemes based on Gaussian and Nearest Neighbors (NN) bases. For the "
+ },
+ {
+  "title": "Active learning of deep surrogates for PDEs: Application to metasurface design",
+  "year": "2020",
+  "id": "2008.12649v1",
+  "summary": "Surrogate models for partial-differential equations are widely used in the design of meta-materials to rapidly evaluate the behavior of composable components. However, the training cost of accurate surrogates by machine learning can rapidly increase with the number of variables. For photonic-device models, we find that this training becomes especially challenging as design regions grow larger than the optical wavelength. We present an active learning algorithm that reduces the number of training points by more than an order of magnitude for a neural-network surrogate model of optical-surface components compared to random samples. Results show that the surrogate evaluation is over two orders "
+ },
+ {
+  "title": "A Kriging-HDMR-based surrogate model with sample pool-free active learning strategy for reliability analysis",
+  "year": "2025",
+  "id": "2509.06978v1",
+  "summary": "In reliability engineering, conventional surrogate models encounter the \"curse of dimensionality\" as the number of random variables increases. While the active learning Kriging surrogate approaches with high-dimensional model representation (HDMR) enable effective approximation of high-dimensional functions and are widely applied to optimization problems, there are rare studies specifically focused on reliability analysis, which prioritizes prediction accuracy in critical regions over uniform accuracy across the entire domain. This study develops an active learning surrogate model method based on the Kriging-HDMR modeling for reliability analysis. The proposed approach facilitates the approx"
+ },
+ {
+  "title": "Active learning for structural reliability analysis with multiple limit state functions through variance-enhanced PC-Kriging surrogate models",
+  "year": "2023",
+  "id": "2302.12074v1",
+  "summary": "Existing active strategies for training surrogate models yield accurate structural reliability estimates by aiming at design space regions in the vicinity of a specified limit state function. In many practical engineering applications, various damage conditions, e.g. repair, failure, should be probabilistically characterized, thus demanding the estimation of multiple performance functions. In this work, we investigate the capability of active learning approaches for efficiently selecting training samples under a limited computational budget while still preserving the accuracy associated with multiple surrogated limit states. Specifically, PC-Kriging-based surrogate models are actively traine"
+ },
+ {
+  "title": "REMAL: Residual Equilibrium Manifold Active Learning for Surrogate-Based Multidisciplinary Design Analysis",
+  "year": "2026",
+  "id": "2606.13245v1",
+  "summary": "Multidisciplinary design analysis of coupled engineering systems requires the computation of equilibrium states in which all disciplinary coupling variables are mutually consistent. Conventional fixed-point iteration resolves this consistency problem separately at each design point, which can become expensive when disciplinary evaluations are costly and many analyses are required in outer-loop tasks such as multidisciplinary design optimization, uncertainty quantification, or digital twin updating. This paper introduces REMAL, a residual manifold surrogate modeling framework for coupled systems. Instead of approximating each discipline independently or directly learning converged coupling va"
+ },
+ {
+  "title": "Optimization of Functional Materials Design with Optimal Initial Data in Surrogate-Based Active Learning",
+  "year": "2025",
+  "id": "2506.03329v1",
+  "summary": "The optimization of functional materials is important to enhance their properties, but their complex geometries pose great challenges to optimization. Data-driven algorithms efficiently navigate such complex design spaces by learning relationships between material structures and performance metrics to discover high-performance functional materials. Surrogate-based active learning, continually improving its surrogate model by iteratively including high-quality data points, has emerged as a cost-effective data-driven approach. Furthermore, it can be coupled with quantum computing to enhance optimization processes, especially when paired with a special form of surrogate model ($i.e.$, quadratic"
+ },
+ {
+  "title": "Synthetic Dataset Generation, Physical Consistency and Active Learning for Shape-Informed Surrogate Modeling of Hemodynamics",
+  "year": "2026",
+  "id": "2610.27130v1",
+  "summary": "Model order reduction has the potential to enable real-time patient-specific assessment of cardiovascular flows. However, it still faces significant challenges stemming from the geometric variability of vascular anatomies. Building upon the SynthAorta dataset (Bosnjak et al., IEEE Trans. Med. Imag. 45(1), 2026) of physiological aortic geometries, we generate an extensive dataset of physiologically consistent computational fluid dynamics solutions through an automatic boundary-condition adjustment procedure. A common reference geometry allows all patient-specific anatomies to be represented by displacement fields, providing point-to-point correspondence without the need for geometric registra"
+ },
+ {
+  "title": "Neural Operator-Based Surrogate Model for CFD:Helical Coil Steam Generator in Small Modular Reactor",
+  "year": "2026",
+  "id": "2605.30277v1",
+  "summary": "Real-time thermal-hydraulic simulation is essential for digital twin (DT) technology that supports the safe and efficient operation of small modular reactors (SMRs). Computational fluid dynamics (CFD) provides high-fidelity flow analysis, but its computational cost prevents direct use in DT applications. AI-based surrogate modeling has been actively investigated to address this limitation, yet neural operator--based surrogates for CFD-level transient analysis of SMR-specific geometries have not been reported. This study presents an integrated framework that combines a reduced-order model (ROM) with neural operators, applied to the helical coil steam generator (HCSG) of the System-integrated "
+ },
+ {
+  "title": "Fourier Neural Operator for Plasma Modelling",
+  "year": "2023",
+  "id": "2302.06542v1",
+  "summary": "Predicting plasma evolution within a Tokamak is crucial to building a sustainable fusion reactor. Whether in the simulation space or within the experimental domain, the capability to forecast the spatio-temporal evolution of plasma field variables rapidly and accurately could improve active control methods on current tokamak devices and future fusion reactors. In this work, we demonstrate the utility of using Fourier Neural Operator (FNO) to model the plasma evolution in simulations and experiments. Our work shows that the FNO is capable of predicting magnetohydrodynamic models governing the plasma dynamics, 6 orders of magnitude faster than the traditional numerical solver, while maintainin"
+ },
+ {
+  "title": "Integrating Fourier Neural Operators with Diffusion Models to improve Spectral Representation of Synthetic Earthquake Ground Motion Response",
+  "year": "2025",
+  "id": "2504.00757v2",
+  "summary": "Nuclear reactor buildings must be designed to withstand the dynamic load induced by strong ground motion earthquakes. For this reason, their structural behavior must be assessed in multiple realistic ground shaking scenarios (e.g., the Maximum Credible Earthquake). However, earthquake catalogs and recorded seismograms may not always be available in the region of interest. Therefore, synthetic earthquake ground motion is progressively being employed, although with some due precautions: earthquake physics is sometimes not well enough understood to be accurately reproduced with numerical tools, and the underlying epistemic uncertainties lead to prohibitive computational costs related to model c"
+ },
+ {
+  "title": "Reconstruction of Unobserved Core Electron Density in Tokamak Plasmas with a Neural Operator Transport Surrogate and Uncertainty Quantification",
+  "year": "2026",
+  "id": "2610.24525v1",
+  "summary": "Real-time control of tokamak plasmas requires the electron density profile. However, in a reactor-relevant device, diagnostic port access is limited and the profile can be observed only partially. In the present work we reconstruct the density profile by inferring the coefficients of a physics-based one-dimensional particle transport equation, using a Fourier Neural Operator (FNO) surrogate of the transport solver as a fast differentiable forward model. The surrogate enables realtime-compatible gradient-based reconstruction and uncertainty quantification from the reflectometry and interferometry measurements. We compare four uncertainty quantification methods - multi-seed ensembles, the Lapl"
+ },
+ {
+  "title": "PTNO: Training Neural Operators with Noisy Monte Carlo Estimates for Particle Transport Problems",
+  "year": "2026",
+  "id": "2609.40090v2",
+  "summary": "Particle transport under multiple scattering is central to radiative transfer and plasma physics, yet high-fidelity Monte Carlo (MC) simulations must trace prohibitively many particles. Learning-based surrogates can amortize this cost, but typically train on expensive, well-converged MC solutions. We propose the Particle Transport Neural Operator (PTNO), a neural operator that learns particle transport surrogates directly from noisy, low-cost MC labels. Such labels pose two challenges: (1) high variance, which destabilizes standard supervised learning, and (2) a high dynamic range (HDR) spanning many orders of magnitude. For the first, we learn the solution operator from noisy labels of many"
+ },
+ {
+  "title": "Beyond Uniform Sampling: Synergistic Active Learning and Input Denoising for Robust Neural Operators",
+  "year": "2026",
+  "id": "2604.13316v1",
+  "summary": "Neural operators have emerged as fast surrogate models for physics simulations, yet they remain acutely vulnerable to adversarial perturbations, a critical liability for safety-critical digital twin deployments. We present a synergistic defense that combines active learning-based data generation with an input denoising architecture. The active learning component adaptively probes model weaknesses using differential evolution attacks, then generates targeted training data at discovered vulnerability locations while an adaptive smooth-ratio safeguard preserves baseline accuracy. The input denoising component augments the operator architecture with a learnable bottleneck that filters adversaria"
+ },
+ {
+  "title": "Approximate Dynamic Optimization via Deep Neural Operators",
+  "year": "2026",
+  "id": "2607.03861v1",
+  "summary": "This paper addresses the solution of nonlinear dynamic optimization problems that compute optimal manipulated input profiles to enforce desired output profiles. Such trajectory optimization problems commonly arise in chemical process applications, for example, batch processes where optimal temperature or feeding profiles (in case of fed-batch processes) are calculated to enforce time-varying product quality profiles, tightly controlling the reaction rate or rate of heat generation. We propose deep neural operators that approximate function to function mappings as surrogates for the solution of such dynamic optimization problems. We specifically employ deep operator networks (DeepONets) and F"
+ },
+ {
+  "title": "Plasma Surrogate Modelling using Fourier Neural Operators",
+  "year": "2023",
+  "id": "2311.05967v2",
+  "summary": "Predicting plasma evolution within a Tokamak reactor is crucial to realizing the goal of sustainable fusion. Capabilities in forecasting the spatio-temporal evolution of plasma rapidly and accurately allow us to quickly iterate over design and control strategies on current Tokamak devices and future reactors. Modelling plasma evolution using numerical solvers is often expensive, consuming many hours on supercomputers, and hence, we need alternative inexpensive surrogate models. We demonstrate accurate predictions of plasma evolution both in simulation and experimental domains using deep learning-based surrogate modelling tools, viz., Fourier Neural Operators (FNO). We show that FNO has a spe"
+ },
+ {
+  "title": "Evaluation and Verification of Physics-Informed Neural Models of the Grad-Shafranov Equation",
+  "year": "2025",
+  "id": "2504.21155v2",
+  "summary": "Our contributions are motivated by fusion reactors that rely on maintaining magnetohydrodynamic (MHD) equilibrium, where the balance between plasma pressure and confining magnetic fields is required for stable operation. In axisymmetric tokamak reactors in particular, and under the assumption of toroidal symmetry, this equilibrium can be mathematically modelled using the Grad-Shafranov Equation (GSE). Recent works have demonstrated the potential of using Physics-Informed Neural Networks (PINNs) to model the GSE. Existing studies did not examine realistic scenarios in which a single network generalizes to a variety of boundary conditions. Addressing that limitation, we evaluate a PINN archite"
+ },
+ {
+  "title": "Neural operator surrogate models of plasma edge simulations: feasibility and data efficiency",
+  "year": "2025",
+  "id": "2502.17386v2",
+  "summary": "The inclusion of high-fidelity simulations of SOL turbulence and transient MHD events such as ELMs in highly iterative applications remains computationally prohibitive, limiting their use in design and control workflows. Understanding these phenomena is vital, as they govern heat flux on plasma-facing components, influencing reactor performance and material lifetime. This study explored FNOs as surrogate models to accelerate plasma simulations from the JOREK MHD and STORM turbulence codes. FNOs were trained on single-step rollouts and evaluated in terms of long-term predictive accuracy in an auto-regressive manner. To mitigate the computational burden of dataset generation, a transfer learni"
+ },
+ {
+  "title": "Timeseries on IIoT Platforms: Requirements and Survey for Digital Twins in Process Industry",
+  "year": "2023",
+  "id": "2310.03761v1",
+  "summary": "In the pursue for sustainability in process industry, digital twins necessitate the communication and storage of timeseries data about Industrial Internet of Things (IIoT). Regarding timeseries, this paper first presents a set of requirements specific to process industries. Then, it surveys how existing IIoT technologies meet the requirements. The technologies include the API specifications Asset Administration Shell (AAS), Digital Twin Definition Language (DTDL), NGSI-LD and Open Platform Communications Unified Architecture (OPC UA) as well as six commercial platforms. All the technologies leave significant gaps regarding the requirements, which means that tailor-made extensions are necessa"
+ },
+ {
+  "title": "Learning Paradigms and Modelling Methodologies for Digital Twins in Process Industry",
+  "year": "2024",
+  "id": "2407.02275v1",
+  "summary": "Central to the digital transformation of the process industry are Digital Twins (DTs), virtual replicas of physical manufacturing systems that combine sensor data with sophisticated data-based or physics-based models, or a combination thereof, to tackle a variety of industrial-relevant tasks like process monitoring, predictive control or decision support. The backbone of a DT, i.e. the concrete modelling methodologies and architectural frameworks supporting these models, are complex, diverse and evolve fast, necessitating a thorough understanding of the latest state-of-the-art methods and trends to stay on top of a highly competitive market. From a research perspective, despite the high rese"
+ },
+ {
+  "title": "Hybrid Digital Twin for process industry using Apros simulation environment",
+  "year": "2021",
+  "id": "2112.01903v1",
+  "summary": "Making an updated and as-built model plays an important role in the life-cycle of a process plant. In particular, Digital Twin models must be precise to guarantee the efficiency and reliability of the systems. Data-driven models can simulate the latest behavior of the sub-systems by considering uncertainties and life-cycle related changes. This paper presents a step-by-step concept for hybrid Digital Twin models of process plants using an early implemented prototype as an example. It will detail the steps for updating the first-principles model and Digital Twin of a brownfield process system using data-driven models of the process equipment. The challenges for generation of an as-built hybri"
+ },
+ {
+  "title": "Sparse Attention-driven Quality Prediction for Production Process Optimization in Digital Twins",
+  "year": "2024",
+  "id": "2405.11895v2",
+  "summary": "In the process industry, long-term and efficient optimization of production lines requires real-time monitoring and analysis of operational states to fine-tune production line parameters. However, complexity in operational logic and intricate coupling of production process parameters make it difficult to develop an accurate mathematical model for the entire process, thus hindering the deployment of efficient optimization mechanisms. In view of these difficulties, we propose to deploy a digital twin of the production line by encoding its operational logic in a data-driven approach. By iteratively mapping the real-world data reflecting equipment operation status and product quality indicators "
+ },
+ {
+  "title": "BedreFlyt: Improving Patient Flows through Hospital Wards with Digital Twins",
+  "year": "2025",
+  "id": "2505.06287v1",
+  "summary": "Digital twins are emerging as a valuable tool for short-term decision-making as well as for long-term strategic planning across numerous domains, including process industry, energy, space, transport, and healthcare. This paper reports on our ongoing work on designing a digital twin to enhance resource planning, e.g., for the in-patient ward needs in hospitals. By leveraging executable formal models for system exploration, ontologies for knowledge representation and an SMT solver for constraint satisfiability, our approach aims to explore hypothetical \"what-if\" scenarios to improve strategic planning processes, as well as to solve concrete, short-term decision-making tasks. Our proposed solut"
+ },
+ {
+  "title": "Sitting on a gold mine: the story of the process industry's automatic formation of a digital twin",
+  "year": "2023",
+  "id": "2310.13697v1",
+  "summary": "The use of a software tool chain to generate Digital Twins (DTs) automatically can speed up digitization and lower development costs. Engineering documents and system data are just two examples of source information that can be used to generate a DT. After proposing a general plan for semi-automatic generation of a DT for a process system, this work describe our efforts to extract necessary information for the generation of a DT of a process system from existing information in a factory floor like piping and instrumentation diagrams (P&amp;IDs). To extract initial raw model data, techniques such as image, pattern, and text recognition can be used, and then an intermediate graph model can be "
+ },
+ {
+  "title": "An Edge-Cloud based Reference Architecture to support cognitive solutions in the Process Industry",
+  "year": "2022",
+  "id": "2202.06622v3",
+  "summary": "Process Industry (PI e.g. Steel, Metals, Chemicals, Cement, Asphalt, Ceramics) is one of the leading sectors of the world economy, characterized however by intense environmental impact, and very high energy consumption. In spite of a traditional low innovation pace in PI, in the recent years a strong push at worldwide level towards the dual objective of improving the efficiency of plants and the quality of products, significantly reducing the consumption of electricity and CO2 emissions has taken momentum. Digital Technologies (namely Smart Embedded Systems, IoT, Data, AI and Edge-to-Cloud Technologies) are enabling drivers for a Twin Digital-Green Transition, as well as foundations for huma"
+ },
+ {
+  "title": "Digital twins with distributed particle simulation for mine-to-mill material tracking",
+  "year": "2021",
+  "id": "2104.09111v1",
+  "summary": "Systems for transport and processing of granular media are challenging to analyse, operate and optimise. In the mining and mineral processing industries these systems are chains of processes with complex interplay between the equipment, control, and the processed material. The material properties have natural variations that are usually only known at certain locations. Therefore, we explore a material-oriented approach to digital twins with a particle representation of the granular media. In digital form, the material is treated as pseudo-particles, each representing a large collection of real particles of various sizes, shapes and, mineral properties. Movements and changes in the state of t"
+ },
+ {
+  "title": "Causally-Guided Pairwise Transformer -- Towards Foundational Digital Twins in Process Industry",
+  "year": "2025",
+  "id": "2508.13111v2",
+  "summary": "Foundational modelling of multi-dimensional time-series data in industrial systems presents a central trade-off: channel-dependent (CD) models capture specific cross-variable dynamics but lack robustness and adaptability as model layers are commonly bound to the data dimensionality of the tackled use-case, while channel-independent (CI) models offer generality at the cost of modelling the explicit interactions crucial for system-level predictive regression tasks. To resolve this, we propose the Causally-Guided Pairwise Transformer (CGPT), a novel architecture that integrates a known causal graph as an inductive bias. The core of CGPT is built around a pairwise modeling paradigm, tackling the"
+ },
+ {
+  "title": "Causal Time-Series Synchronization for Multi-Dimensional Forecasting",
+  "year": "2024",
+  "id": "2411.10152v1",
+  "summary": "The process industry's high expectations for Digital Twins require modeling approaches that can generalize across tasks and diverse domains with potentially different data dimensions and distributional shifts i.e., Foundational Models. Despite success in natural language processing and computer vision, transfer learning with (self-) supervised signals for pre-training general-purpose models is largely unexplored in the context of Digital Twins in the process industry due to challenges posed by multi-dimensional time-series data, lagged cause-effect dependencies, complex causal structures, and varying number of (exogenous) variables. We propose a novel channel-dependent pre-training strategy "
+ }
+]

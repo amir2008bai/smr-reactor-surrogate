@@ -1,0 +1,38 @@
+name: smr_1d_base
+
+# Single reformer tube of an industrial steam methane reformer.
+# Reference frame: Xu & Froment (1989) kinetics with a Thiele-modulus
+# effectiveness factor per reaction (defaults in smr/config.py: 5 mm spheres,
+# eps_p = 0.40, tau = 3, r_pore = 10 nm).
+
+geometry:
+  d_tube: 0.10        # m
+  length: 10.0        # m
+  eps: 0.50           # bed void fraction
+  dp: 0.005           # m, catalyst particle diameter
+  rho_bed: 1100.0     # kg/m3
+
+feed:
+  t_in: 800.0         # K
+  p_in: 20.0          # bar
+  f_ch4: 0.5          # kmol/h
+  steam_to_carbon: 3.0
+  f_n2: 0.0
+  f_h2: 0.10          # kmol/h, ~5 mol% recycle hydrogen; without it the rate
+                      # law's 1/p_H2 factor is singular at the cold inlet
+
+heating:
+  mode: wall
+  t_wall: 1150.0      # K
+  h_wall: 300.0       # W/(m2*K)
+
+numerics:
+  rtol: 1.0e-8
+  atol: 1.0e-12
+  method: BDF
+  n_sections: 51
+
+notes: |
+  Base case for the report. Heating through the wall keeps the bed temperature
+  self-regulating instead of prescribing a heat flux, which is the physically
+  stable choice: with a fixed flux the profile diverges for small feeds.
