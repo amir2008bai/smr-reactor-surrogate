@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="SMR reference reactor simulator">
+  <defs>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1b2740" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="300" fill="#0b1120"/>
+  <rect width="1200" height="300" fill="url(#grid)" opacity="0.55"/>
+  <rect width="1200" height="300" fill="url(#fade)"/>
+
+  <text x="72" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="4" fill="#22d3ee">STEAM METHANE REFORMING</text>
+
+  <text x="72" y="150" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="44" font-weight="700" fill="#e6edf8">Reference reactor simulator</text>
+
+  <text x="72" y="190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#7c8db5">Xu &amp; Froment kinetics · pellet diffusion · Ergun pressure drop · transient warm-up · 21 validation tests</text>
+
+  <rect x="72" y="219" width="1056" height="2" fill="url(#rule)" opacity="0.85"/>
+
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#e6edf8">
+    <text x="72" y="262">X(CH4) 0.877</text>
+    <text x="272" y="262">Y(H2) 3.116</text>
+    <text x="452" y="262">T_out 1150 K</text>
+    <text x="652" y="262">&#8710;p 0.166 bar</text>
+    <text x="852" y="262">&#951; 0.555</text>
+    <text x="1022" y="262" fill="#7c8db5">v0.2.0</text>
+  </g>
+</svg>

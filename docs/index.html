@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMR · reference reactor simulator — validated physics, transient warm-up</title>
+<meta name="description" content="Validated 1-D steam-methane reforming simulator: Xu &amp; Froment kinetics, pellet effectiveness, Ergun pressure drop, and an independent transient warm-up solver. 21 tests, plotted from the saved case bundle.">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SMR · reference reactor simulator">
+<meta property="og:description" content="A validated 1-D steam-methane reformer: physics first, ML surrogate second. Profiles, warm-up transient and equilibrium ceiling, all drawn from the simulator's own output.">
+<meta property="og:image" content="figures/smr_1d_base_profile.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23070b16'/%3E%3Cpath d='M3 12V4h2l3 5 3-5h2v8h-2V7l-3 5-3-5v5z' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070b16; --panel:#0e1626; --panel-2:#0b1322; --line:#1e2a44; --grid:#1b2740; --rule:#141e33;
+    --text:#e6edf8; --muted:#a9b8d6; --axis:#7c8db5; --soft:#8fa3c8;
+    --ch4:#fb7185; --h2o:#38bdf8; --co:#a78bfa; --co2:#fbbf24; --h2:#34d399;
+    --temp:#fb7185; --pres:#60a5fa; --accent:#22d3ee; --accent-2:#a78bfa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:
+      radial-gradient(1100px 520px at 12% -8%, rgba(34,211,238,.055), transparent 62%),
+      radial-gradient(900px 600px at 92% 0%, rgba(167,139,250,.05), transparent 60%),
+      var(--bg);
+    color:var(--text); font-family:var(--sans); font-size:16px; line-height:1.62;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  ::selection{ background:#1c3455; }
+  a{ color:var(--accent); }
+  a:hover{ color:#67e8f9; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 20px; }
+  .skip{
+    position:absolute; left:12px; top:-48px; z-index:200; background:var(--accent); color:#04212a;
+    font:600 12px/1 var(--mono); padding:10px 14px; border-radius:6px; transition:top .15s;
+  }
+  .skip:focus{ top:10px; }
+  .mono{ font-family:var(--mono); }
+
+  /* header */
+  .site-header{
+    position:sticky; top:0; z-index:50; background:#070b16;
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex; flex-wrap:wrap; align-items:center; gap:0 14px;
+    min-height:50px; padding-top:8px; padding-bottom:6px;
+  }
+  .brand{
+    flex:1 1 auto; min-width:0; display:inline-flex; align-items:baseline; gap:8px;
+    text-decoration:none; white-space:nowrap; overflow:hidden; color:var(--text);
+  }
+  .brand b{ font:600 11.5px/1.4 var(--mono); letter-spacing:.16em; color:var(--text); }
+  .brand .brand-mid{ color:var(--accent); font:400 11.5px/1.4 var(--mono); }
+  .brand span{
+    font:400 10.5px/1.4 var(--mono); color:var(--axis); letter-spacing:.02em;
+    overflow:hidden; text-overflow:ellipsis;
+  }
+  .repo-link{
+    flex:none; display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    font:500 10.5px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:7px 9px;
+  }
+  .repo-link:hover{ color:var(--text); border-color:#33456b; }
+  .repo-link svg{ display:block; }
+  .nav{
+    order:3; flex:1 0 100%; display:flex; gap:18px; overflow-x:auto;
+    padding:8px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .nav::-webkit-scrollbar{ display:none; }
+  .nav a{
+    font:500 10px/1.6 var(--mono); letter-spacing:.09em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; white-space:nowrap; padding-bottom:2px;
+    border-bottom:1px solid transparent;
+  }
+  .nav a:hover{ color:var(--text); border-bottom-color:var(--accent); }
+
+  /* hero */
+  .hero{ padding:40px 0 30px; }
+  .eyebrow{
+    display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px;
+    font:400 10px/1.7 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--axis);
+  }
+  .eyebrow .sep{ color:#2a3a5c; }
+  .eyebrow b{ color:var(--muted); font-weight:500; }
+  h1{
+    margin:16px 0 0; max-width:19ch; font-weight:650; letter-spacing:-.028em;
+    font-size:clamp(33px,5.6vw,58px); line-height:1.03;
+  }
+  .hero-rule{ width:216px; max-width:60%; height:2px; margin:22px 0 0; border-radius:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2)); }
+  .lede{ max-width:68ch; margin:18px 0 0; color:var(--muted); font-size:16px; line-height:1.65; }
+  .lede strong{ color:var(--text); font-weight:600; }
+  .kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(156px,1fr)); gap:10px; margin-top:26px; }
+  .kpi{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 13px 11px; min-width:0; }
+  .kpi .kpi-label{
+    display:flex; align-items:center; gap:7px; font:400 9.5px/1.5 var(--mono);
+    letter-spacing:.09em; text-transform:uppercase; color:var(--axis); white-space:nowrap;
+  }
+  .kpi .kpi-value{
+    margin-top:7px; font:600 25px/1.15 var(--mono); letter-spacing:-.02em;
+    color:var(--text); font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .kpi .kpi-sub{ margin-top:3px; font:400 10px/1.45 var(--mono); color:var(--muted); }
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--c,var(--axis)); flex:none; }
+  .dot.hollow{ background:transparent; border:1.5px solid var(--c,var(--axis)); }
+  .build{
+    margin:16px 0 0; font:400 10.5px/1.9 var(--mono); color:var(--axis);
+    display:flex; flex-wrap:wrap; gap:0 8px;
+  }
+  .build span{ white-space:nowrap; }
+  .build .sep{ color:#2a3a5c; }
+
+  /* sections */
+  main{ display:block; }
+  .section{ padding:38px 0 10px; border-top:1px solid var(--rule); scroll-margin-top:100px; }
+  .section:first-of-type{ border-top:0; }
+  .section-head{ display:flex; align-items:flex-start; gap:12px; margin-bottom:18px; }
+  .section-head .num{ padding-top:5px; font:400 10.5px/1.5 var(--mono); letter-spacing:.08em; color:var(--accent); }
+  h2{ margin:0; font-size:clamp(22px,3vw,30px); line-height:1.16; font-weight:600; letter-spacing:-.018em; }
+  .deck{ margin:6px 0 0; max-width:74ch; color:var(--muted); font-size:14.5px; line-height:1.6; }
+  .deck code, .note code, .lede code, .footer-note code{
+    font:400 .92em var(--mono); color:var(--text); background:#111b2d; border:1px solid #1c2942;
+    border-radius:4px; padding:1px 4px;
+  }
+
+  /* panels */
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 14px 12px; min-width:0; }
+  .panel h3{ margin:0; font-size:14px; font-weight:600; letter-spacing:-.005em; }
+  .panel h4{
+    margin:0; font:500 10px/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--axis);
+  }
+  .panel-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; margin-bottom:8px; }
+  .panel-sub{ margin-top:14px; padding-top:12px; border-top:1px solid #162137; }
+  .split{ display:grid; gap:14px; grid-template-columns:minmax(0,1fr); }
+  .note{ margin:9px 2px 0; font:400 10.5px/1.65 var(--mono); color:var(--axis); }
+  .note b{ color:var(--muted); font-weight:500; }
+  .chart{ display:block; width:100%; border-radius:6px; touch-action:pan-y; }
+  .chart-profile,.chart-tp{ height:330px; }
+  .chart-warm{ height:228px; }
+  .chart-series{ height:252px; }
+  .chart-eq{ height:300px; }
+
+  /* chips */
+  .legend{ display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; padding:6px 9px; cursor:pointer;
+    font:400 10px/1 var(--mono); letter-spacing:.03em; white-space:nowrap;
+    color:#9db0d2; background:var(--panel-2); border:1px solid var(--line); border-radius:999px;
+    transition:color .15s, border-color .15s, background .15s;
+  }
+  .chip:hover{ color:var(--text); border-color:#33456b; }
+  .chip[aria-pressed="true"]{ color:var(--c,var(--accent)); border-color:var(--c,var(--accent)); background:#101b2f; }
+  .chip .dot{ opacity:.5; transition:opacity .15s; }
+  .chip[aria-pressed="true"] .dot{ opacity:1; }
+  .chip.ghost[aria-pressed="true"]{ color:var(--accent); border-color:var(--accent); background:#0d1e2b; }
+  .chip.ghost[aria-pressed="true"] .dot{ background:var(--accent); }
+  .toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:2px 0 10px; }
+  .toolbar .to-right{ margin-left:auto; }
+  .mini-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; margin-bottom:6px; min-width:0; }
+  .mini-legend{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 11px; }
+  .lg{ display:inline-flex; align-items:center; gap:6px; font:400 9.5px/1 var(--mono); color:var(--muted); white-space:nowrap; }
+  .lg i{ width:13px; height:0; border-top:2px solid var(--c,var(--axis)); display:inline-block; }
+  .lg i.dashed{ border-top-style:dashed; }
+  .lg i.dotted{ border-top-style:dotted; }
+  .lg i.ring{ width:8px; height:8px; border:1.5px solid var(--c,var(--axis)); border-radius:50%; background:transparent; }
+  .warm-cell{ min-width:0; }
+  .warm-chips{ display:flex; flex-wrap:wrap; gap:5px; }
+
+  /* profile note box */
+  .hintline{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:9px; }
+
+  /* warm-up transport */
+  .transport{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; padding:4px 0 8px; }
+  .play{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-width:82px; height:32px; padding:0 12px; cursor:pointer;
+    background:#101b2f; color:var(--text); border:1px solid #2a3a5c; border-radius:7px;
+    font:500 10.5px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase;
+  }
+  .play:hover{ border-color:var(--accent); }
+  .play[aria-pressed="true"]{ border-color:var(--accent); color:var(--accent); }
+  .play .tri{
+    width:0; height:0; border-left:7px solid currentColor; border-top:4.5px solid transparent; border-bottom:4.5px solid transparent;
+  }
+  .play[aria-pressed="true"] .tri{
+    width:7px; height:8px; border:0; background:currentColor;
+  }
+  .slider-wrap{ flex:1 1 190px; display:flex; align-items:center; gap:10px; min-width:0; }
+  input[type="range"]{
+    -webkit-appearance:none; appearance:none; width:100%; height:26px; background:transparent;
+    cursor:pointer; accent-color:var(--accent); margin:0;
+  }
+  input[type="range"]::-webkit-slider-runnable-track{ height:3px; background:#24344e; border-radius:2px; }
+  input[type="range"]::-moz-range-track{ height:3px; background:#24344e; border-radius:2px; }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:15px; height:15px; margin-top:-6px; border-radius:50%;
+    background:var(--accent); border:2px solid #0b1322; box-shadow:0 0 0 1px var(--accent);
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:13px; height:13px; border-radius:50%; background:var(--accent);
+    border:2px solid #0b1322; box-shadow:0 0 0 1px var(--accent);
+  }
+  .time-read{ flex:none; font:400 11px/1.4 var(--mono); color:var(--muted); min-width:112px; text-align:right; }
+  .time-read b{ color:var(--text); font-weight:500; font-variant-numeric:tabular-nums; }
+  .time-read .of{ color:var(--axis); }
+
+  /* validation */
+  .badge{
+    display:inline-flex; align-items:center; gap:7px; padding:4px 9px; border-radius:999px;
+    font:500 9.5px/1.7 var(--mono); letter-spacing:.08em; color:#34d399;
+    background:rgba(52,211,153,.06); border:1px solid rgba(52,211,153,.35);
+  }
+  .checks{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .check{
+    display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 12px;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 13px 12px;
+  }
+  .check .state{
+    align-self:start; grid-row:1; padding:1px 6px; height:19px; border-radius:4px;
+    font:500 9px/1.7 var(--mono); letter-spacing:.1em; color:#34d399;
+    border:1px solid rgba(52,211,153,.4); background:rgba(52,211,153,.07);
+  }
+  .check h3{ grid-column:2; margin:0; font-size:13.5px; font-weight:600; line-height:1.45; }
+  .check p{ grid-column:2; margin:2px 0 0; font:400 11px/1.6 var(--mono); color:var(--muted); }
+  .check p .meas{ color:var(--text); }
+  .check p .thr{ color:var(--axis); }
+
+  /* model */
+  .split-model{ display:grid; gap:14px; grid-template-columns:minmax(0,1fr); align-items:start; }
+  .diagram-panel{ display:flex; flex-direction:column; }
+  .diagram{ display:block; width:100%; max-width:404px; height:auto; margin:6px auto 0; }
+  .diagram text{ font-family:Consolas, Menlo, var(--mono); }
+  .specs{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px;
+    margin:0; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .spec{ background:var(--panel); padding:10px 12px; min-width:0; }
+  .spec dt{ margin:0; font:400 9px/1.5 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--axis); }
+  .spec dd{ margin:2px 0 0; font:400 13px/1.45 var(--mono); color:var(--text); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .limits{ list-style:none; counter-reset:lim; margin:0; padding:0; }
+  .limits li{
+    counter-increment:lim; position:relative; padding:11px 0 11px 30px;
+    border-top:1px solid #162137; font-size:13px; line-height:1.58; color:var(--muted);
+  }
+  .limits li:first-child{ border-top:0; }
+  .limits li::before{
+    content:counter(lim,decimal-leading-zero); position:absolute; left:0; top:13px;
+    font:400 10px/1 var(--mono); color:var(--axis);
+  }
+  .limits strong{ color:var(--text); font-weight:600; }
+
+  /* equilibrium side */
+  .eq-side{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .stat-row{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid #162137; }
+  .stat-row:first-child{ border-top:0; padding-top:0; }
+  .stat-row span{ font:400 10px/1.5 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--axis); }
+  .stat-row b{ font:500 15px/1.3 var(--mono); color:var(--text); font-variant-numeric:tabular-nums; }
+  .stat-row b.hot{ color:var(--accent); }
+
+  /* footer */
+  .site-footer{ margin-top:46px; border-top:1px solid var(--line); padding:26px 0 40px; }
+  .footer-grid{ display:grid; gap:26px; grid-template-columns:minmax(0,1fr); }
+  .foot-h{ margin:0 0 10px; font:500 10px/1.5 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--axis); }
+  pre{ margin:0; overflow-x:auto; background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  pre code{ font:400 11px/1.85 var(--mono); color:var(--muted); white-space:pre; }
+  pre .c{ color:var(--axis); }
+  .footer-note{ margin:0; font-size:12.5px; line-height:1.7; color:var(--muted); }
+  .footer-note a{ text-decoration:none; border-bottom:1px solid rgba(34,211,238,.4); }
+  .footer-links{ display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:14px; font:400 10.5px/1.6 var(--mono); }
+  .noscript{ margin:14px 0 0; padding:10px 12px; border:1px solid #7a3b46; background:#1a1018; border-radius:8px; color:#fecdd3; font-size:13px; }
+
+  /* tooltip */
+  .tip{
+    position:fixed; left:0; top:0; z-index:120; display:none; pointer-events:none;
+    min-width:150px; max-width:260px; padding:8px 10px; border-radius:8px;
+    background:#0a1220; border:1px solid #2c3d5e;
+    box-shadow:0 10px 26px rgba(0,0,0,.55);
+    font:400 10.5px/1.55 var(--mono); color:var(--text);
+  }
+  .tip .tip-head{ font-weight:500; color:var(--muted); padding-bottom:5px; margin-bottom:4px; border-bottom:1px solid #1b2740; }
+  .tip .row{ display:flex; align-items:center; justify-content:space-between; gap:14px; white-space:nowrap; }
+  .tip .k{ display:flex; align-items:center; gap:6px; color:var(--muted); }
+  .tip .v{ color:var(--text); font-variant-numeric:tabular-nums; }
+  .tip .dot{ width:6px; height:6px; }
+
+  @media (min-width:560px){
+    .split-model{ grid-template-columns:minmax(0,404px) minmax(0,1fr); }
+    .diagram{ margin:2px auto 0; }
+  }
+  @media (min-width:760px){
+    .checks{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .footer-grid{ grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); }
+    .split-warm{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
+  }
+  @media (min-width:880px){
+    .header-inner{ flex-wrap:nowrap; min-height:54px; padding-top:0; padding-bottom:0; gap:28px; }
+    .brand b, .brand .brand-mid, .brand span{ font-size:11.5px; }
+    .nav{ order:2; flex:0 1 auto; margin-left:auto; padding:0; overflow:visible; }
+    .repo-link{ order:3; }
+    .section{ scroll-margin-top:70px; }
+    .hero{ padding:64px 0 44px; }
+    .section{ padding:46px 0 12px; }
+    .split-profiles{ grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); }
+    .split-eq{ grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); }
+  }
+  @media (max-width:640px){
+    .chart-profile,.chart-tp{ height:300px; }
+    .chart-warm{ height:208px; }
+    .chart-series{ height:248px; }
+    .chart-eq{ height:266px; }
+    .kpi .kpi-value{ font-size:23px; }
+    .time-read{ min-width:0; text-align:left; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="SMR reference reactor simulator, back to top">
+      <b>SMR</b><span class="brand-mid" aria-hidden="true">·</span><span>reference reactor simulator</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#profile">Along the bed</a>
+      <a href="#warmup">Warm-up</a>
+      <a href="#ceiling">Ceiling</a>
+      <a href="#validation">Validation</a>
+      <a href="#model">Model</a>
+    </nav>
+    <a class="repo-link" href="https://github.com/amir2008bai/smr-reactor-surrogate" rel="noopener">
+      <span>GitHub</span>
+      <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M9 3H4.6M9 3v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">
+        <span>Reference simulator</span><span class="sep">/</span>
+        <span>Xu &amp; Froment kinetics</span><span class="sep">/</span>
+        <span>21 tests</span><span class="sep">/</span>
+        <span>v<span id="metaVersion">0.2.0</span></span>
+      </p>
+      <h1 id="hero-title">Steam-methane reforming, solved and checked.</h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <p class="lede">
+        A 1-D plug-flow model of an industrial reformer tube: Xu &amp; Froment kinetics, pellet diffusion,
+        Ergun pressure drop, wall heat transfer, and an independent transient solver that replays the warm-up.
+        <strong>The repository is the reference the ML surrogate will be trained on — and audited against</strong>:
+        every number below is drawn from the saved case bundle, not typed by hand.
+      </p>
+      <div class="kpis" id="kpis"></div>
+      <p class="build" id="buildMeta"></p>
+      <noscript><p class="noscript">The profiles and KPI strip on this page are drawn from <code>report/data.js</code> by inline JavaScript. Enable scripting to see them; the text content below still describes the model.</p></noscript>
+    </section>
+
+    <section class="section" id="profile" aria-labelledby="profile-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">01</span>
+        <div>
+          <h2 id="profile-title">Along the bed</h2>
+          <p class="deck">
+            Compositions move fastest in the first two metres, then crawl toward the equilibrium ceiling.
+            Hover or drag across either chart for the local values; chips toggle each species.
+          </p>
+        </div>
+      </div>
+      <div class="split split-profiles">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Mole fractions · z</h3>
+            <span class="lg"><i style="--c:var(--accent)"></i>fraction of wet gas</span>
+          </div>
+          <div class="toolbar">
+            <div class="legend" id="speciesLegend" role="group" aria-label="Toggle species series"></div>
+            <button type="button" class="chip ghost to-right" id="ceilingToggle" aria-pressed="false">
+              <span class="dot" aria-hidden="true"></span>Equilibrium ceiling
+            </button>
+          </div>
+          <canvas id="profileChart" class="chart chart-profile" role="img"
+            aria-label="Line chart of CH4, H2O, CO, CO2 and H2 mole fractions along the catalyst bed. Steam starts near 71 percent, hydrogen ends near 52 percent, methane falls from 24 to 2 percent."></canvas>
+          <p class="note" id="profileNote">Hover for values. The ceiling toggle adds a zoomed CH4-conversion band under the plot.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Temperature and pressure · z</h3>
+            <div class="mini-legend">
+              <span class="lg"><i class="dashed" style="--c:var(--temp)"></i>T [K]</span>
+              <span class="lg"><i style="--c:var(--pres)"></i>P [bar]</span>
+            </div>
+          </div>
+          <canvas id="tpChart" class="chart chart-tp" role="img"
+            aria-label="Twin-axis chart: temperature rises along the bed toward the wall temperature, shown as a dashed line; pressure falls linearly from the inlet value, shown as a solid line."></canvas>
+          <p class="note">Dashed: gas temperature. Solid: pressure. The wall temperature is the upper bound, never crossed.</p>
+        </div>
+      </div>
+      <div class="tip" id="profileTip" role="tooltip" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" id="warmup" aria-labelledby="warmup-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">02</span>
+        <div>
+          <h2 id="warmup-title">Warm-up</h2>
+          <p class="deck">
+            The transient solver starts from a cold, uniform tube and lets the wall heat it. Scrub the slider or press play:
+            the axial profiles and the outlet response advance through saved snapshots. The animation stops at the end.
+          </p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Heating from a cold start</h3>
+          <span class="time-read" id="timeRead">t = <b>0 s</b> <span class="of">/ 0 s</span></span>
+        </div>
+        <div class="transport">
+          <button type="button" class="play" id="playBtn" aria-pressed="false" aria-label="Play warm-up animation">
+            <span class="tri" aria-hidden="true"></span><span id="playLabel">Play</span>
+          </button>
+          <div class="slider-wrap">
+            <input type="range" id="timeSlider" min="0" max="60" step="1" value="0" aria-label="Warm-up time">
+          </div>
+        </div>
+        <div class="split-warm">
+          <div class="warm-cell">
+            <div class="mini-head">
+              <h4>Axial composition</h4>
+              <div class="warm-chips" id="warmChips" role="group" aria-label="Species shown in the warm-up profile"></div>
+            </div>
+            <canvas id="warmProfile" class="chart chart-warm" role="img"
+              aria-label="Axial mole fraction profile of the selected species at the current warm-up instant, compared with the steady-state profile."></canvas>
+          </div>
+          <div class="warm-cell">
+            <div class="mini-head">
+              <h4>Axial temperature</h4>
+              <div class="mini-legend">
+                <span class="lg"><i class="dashed" style="--c:var(--temp)"></i>now</span>
+                <span class="lg"><i class="dotted" style="--c:var(--temp)"></i>steady</span>
+              </div>
+            </div>
+            <canvas id="warmTemp" class="chart chart-warm" role="img"
+              aria-label="Axial gas temperature at the current warm-up instant, dashed, against the steady-state profile, dotted, and the wall temperature."></canvas>
+          </div>
+        </div>
+        <p class="note" style="margin:8px 2px 0">Solid: the snapshot at the slider. Dashed or dotted: steady state. The temperature field also shows the wall set point.</p>
+        <div class="panel-sub">
+          <div class="mini-head">
+            <h4>Outlet response vs time</h4>
+            <div class="mini-legend" id="seriesLegend"></div>
+          </div>
+          <canvas id="warmSeries" class="chart chart-series" role="img"
+            aria-label="Outlet mole fractions and outlet temperature against time, with a marker at the current warm-up instant."></canvas>
+          <p class="note">Outlet is the last grid node at z = 10 m. Marker follows the slider; the dashed vertical line is the current instant.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ceiling" aria-labelledby="ceiling-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">03</span>
+        <div>
+          <h2 id="ceiling-title">Thermodynamic ceiling</h2>
+          <p class="deck">
+            An independent equilibrium solver gives the conversion the gas could reach at the case pressure.
+            The kinetic bed stops just short of it — residence time, not thermodynamics, sets the outlet.
+          </p>
+        </div>
+      </div>
+      <div class="split split-eq">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>CH4 conversion vs temperature</h3>
+            <div class="mini-legend">
+              <span class="lg"><i style="--c:var(--accent)"></i>equilibrium</span>
+              <span class="lg"><i class="ring" style="--c:var(--accent)"></i>base-case outlet</span>
+            </div>
+          </div>
+          <canvas id="eqChart" class="chart chart-eq" role="img"
+            aria-label="Equilibrium methane conversion against temperature, rising with temperature, with the base-case outlet point marked just below the equilibrium value at its own temperature."></canvas>
+          <p class="note" id="eqNote"></p>
+        </div>
+        <div class="panel eq-side">
+          <h3>How close is close?</h3>
+          <div>
+            <div class="stat-row"><span>Equilibrium ceiling at outlet</span><b class="hot" id="eqCeil">–</b></div>
+            <div class="stat-row"><span>Model outlet conversion</span><b id="eqOut">–</b></div>
+            <div class="stat-row"><span>Gap to ceiling</span><b id="eqGap">–</b></div>
+          </div>
+          <p class="footer-note" id="eqBody"></p>
+          <p class="note">The suite tolerates 0.12 between kinetics and equilibrium; this case is far inside that bound.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="validation" aria-labelledby="validation-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">04</span>
+        <div>
+          <h2 id="validation-title">Validation</h2>
+          <p class="deck">
+            Tests target physics, not snapshots: published equilibrium conversions, atom balances, the thermodynamic
+            limit, the analytic pellet limit, grid and tolerance sensitivity, monotonicity, and agreement between the
+            steady and transient solvers.
+          </p>
+          <p style="margin:10px 0 0"><span class="badge"><span class="dot" style="--c:var(--h2)" aria-hidden="true"></span>21 tests · all passing</span></p>
+        </div>
+      </div>
+      <ul class="checks">
+        <li class="check">
+          <span class="state">PASS</span>
+          <h3>Equilibrium reproduces published conversions</h3>
+          <p>0.997 at 800 °C / 1 atm and 0.731 at 20 bar; pressure and steam-to-carbon move conversion in the expected direction.</p>
+        </li>
+        <li class="check">
+          <span class="state">PASS</span>
+          <h3>Atom balances close</h3>
+          <p>C, H and O close to <span class="thr">1e-9</span> relative. Largest residual in this bundle: <span class="meas" id="valBalance">–</span>.</p>
+        </li>
+        <li class="check">
+          <span class="state">PASS</span>
+          <h3>Effluent near its equilibrium limit</h3>
+          <p>Within <span class="thr">0.12</span> in conversion of equilibrium at the outlet temperature. Here: <span class="meas" id="valGap">–</span>.</p>
+        </li>
+        <li class="check">
+          <span class="state">PASS</span>
+          <h3>Pellet effectiveness against the analytic limit</h3>
+          <p>η from the Thiele modulus agrees with the analytic slab/sphere limit; no fitted correction factor.</p>
+        </li>
+        <li class="check">
+          <span class="state">PASS</span>
+          <h3>Numerics are converged</h3>
+          <p>Refining rtol to <span class="thr">1e-10</span> and doubling the output grid moves X by <span class="thr">&lt; 2e-4</span>.</p>
+        </li>
+        <li class="check">
+          <span class="state">PASS</span>
+          <h3>Monotonicity and bounds</h3>
+          <p>CH4 falls, H2 rises, pressure falls, and T never exceeds T_wall. On this profile: T<sub>max</sub> <span class="meas" id="valTmax">–</span> vs wall <span class="meas" id="valTwall">–</span>.</p>
+        </li>
+        <li class="check">
+          <span class="state">PASS</span>
+          <h3>Two solvers agree</h3>
+          <p>Transient at 3000 s reproduces the steady outlet with Δy &lt; <span class="thr">0.005</span> and ΔT &lt; <span class="thr">5 K</span>. Measured: Δy <span class="meas" id="valDy">–</span>, ΔT <span class="meas" id="valDT">–</span>. Downstream (z ≥ 3 m): Δy &lt; <span class="thr">0.03</span>, ΔT &lt; <span class="thr">40 K</span>.</p>
+        </li>
+      </ul>
+      <p class="note">Seven groups, 21 assertions, run by <code>make test</code>. Thresholds are quoted from README.md and MODEL_CARD.md; measured values are recomputed from the case bundle in this page.</p>
+    </section>
+
+    <section class="section" id="model" aria-labelledby="model-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">05</span>
+        <div>
+          <h2 id="model-title">Model</h2>
+          <p class="deck">
+            One tube, one spatial coordinate, three reactions. The wall supplies heat, the pellet supplies diffusion
+            resistance, Ergun supplies the pressure penalty — and the transient solver reuses the same physics with a
+            time derivative added.
+          </p>
+        </div>
+      </div>
+      <div class="split-model">
+        <div class="panel diagram-panel">
+          <div class="panel-head"><h3>Reactor pipeline</h3><span class="lg">not to scale</span></div>
+          <svg class="diagram" viewBox="0 0 360 474" role="img" aria-labelledby="dgmTitle dgmDesc" xmlns="http://www.w3.org/2000/svg">
+            <title id="dgmTitle">Reactor block diagram</title>
+            <desc id="dgmDesc">Feed passes a pre-heater into a catalyst bed where steam reforming, water-gas shift and reverse reforming run. Wall heat is supplied along the bed, pressure falls across it, and effluent leaves at the tube outlet.</desc>
+            <defs>
+              <marker id="arrowFlow" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 0L8 4L0 8Z" fill="#8fa3c8"></path>
+              </marker>
+              <marker id="arrowHeat" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L8 4L0 8Z" fill="#fb7185"></path>
+              </marker>
+              <pattern id="pellets" width="13" height="13" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.5" fill="#2b3d5c"></circle>
+                <circle cx="9.5" cy="8.5" r="1.5" fill="#2b3d5c"></circle>
+                <circle cx="1.5" cy="10.5" r="1.1" fill="#233451"></circle>
+              </pattern>
+            </defs>
+
+            <rect x="30" y="16" width="300" height="56" rx="8" fill="#0b1322" stroke="#1e2a44"></rect>
+            <text x="44" y="38" font-size="10.5" letter-spacing="1.6" fill="#7c8db5">FEED</text>
+            <text x="316" y="38" font-size="10.5" text-anchor="end" fill="#7c8db5">S/C <tspan id="dgmSC">3.0</tspan></text>
+            <text x="44" y="59" font-size="11.5" fill="#a9b8d6">CH4 / H2O / H2</text>
+            <text x="316" y="59" font-size="11.5" text-anchor="end" fill="#e6edf8" id="dgmFeedMeta">800 K · 20.0 bar</text>
+
+            <line x1="180" y1="72" x2="180" y2="92" stroke="#8fa3c8" stroke-width="1.4" marker-end="url(#arrowFlow)"></line>
+
+            <rect x="84" y="96" width="192" height="38" rx="7" fill="#0b1322" stroke="#1e2a44"></rect>
+            <text x="180" y="120" font-size="10.5" letter-spacing="1.2" text-anchor="middle" fill="#a9b8d6" id="dgmPreheat">PRE-HEATER · 800 K</text>
+
+            <line x1="180" y1="134" x2="180" y2="154" stroke="#8fa3c8" stroke-width="1.4" marker-end="url(#arrowFlow)"></line>
+
+            <rect x="30" y="162" width="300" height="210" rx="10" fill="#0c1727" stroke="#2a3a5c"></rect>
+            <rect x="31" y="163" width="298" height="208" rx="10" fill="url(#pellets)" opacity="0.65"></rect>
+            <rect x="30" y="162" width="300" height="210" rx="10" fill="none" stroke="#2a3a5c"></rect>
+            <text x="44" y="185" font-size="10.5" letter-spacing="0.8" fill="#7c8db5" id="dgmBedHead">CATALYST BED · z 0–10 m</text>
+            <text x="316" y="185" font-size="10.5" text-anchor="end" fill="#fb7185" id="dgmWall">T_wall 1150 K</text>
+            <text x="44" y="203" font-size="10.5" fill="#8fa3c8" id="dgmBedSpec">10 m · 0.100 m ID · 5.0 mm pellets</text>
+            <line x1="44" y1="214" x2="316" y2="214" stroke="#1b2740"></line>
+
+            <text x="44" y="238" font-size="11" fill="#a9b8d6" xml:space="preserve"><tspan fill="#7c8db5" font-size="9">SMR   </tspan><tspan fill="#fb7185">CH4</tspan> + <tspan fill="#38bdf8">H2O</tspan> = <tspan fill="#a78bfa">CO</tspan> + 3 <tspan fill="#34d399">H2</tspan></text>
+            <text x="44" y="260" font-size="11" fill="#a9b8d6" xml:space="preserve"><tspan fill="#7c8db5" font-size="9">WGS   </tspan><tspan fill="#a78bfa">CO</tspan> + <tspan fill="#38bdf8">H2O</tspan> = <tspan fill="#fbbf24">CO2</tspan> + <tspan fill="#34d399">H2</tspan></text>
+            <text x="44" y="282" font-size="11" fill="#a9b8d6" xml:space="preserve"><tspan fill="#7c8db5" font-size="9">rSMR  </tspan><tspan fill="#fbbf24">CO2</tspan> + 4 <tspan fill="#34d399">H2</tspan> = <tspan fill="#fb7185">CH4</tspan> + 2 <tspan fill="#38bdf8">H2O</tspan></text>
+
+            <line x1="44" y1="296" x2="316" y2="296" stroke="#1b2740"></line>
+            <text x="44" y="315" font-size="10.5" fill="#a9b8d6" id="dgmEta">pellet diffusion · η = 0.555</text>
+            <text x="44" y="334" font-size="10.5" fill="#a9b8d6" id="dgmDp">Ergun pressure drop · Δp = 0.1658 bar</text>
+            <text x="44" y="353" font-size="10.5" fill="#a9b8d6" id="dgmH">wall film · h = 300 W/m²K</text>
+
+            <line x1="12" y1="196" x2="28" y2="196" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowHeat)" opacity="0.8"></line>
+            <line x1="12" y1="244" x2="28" y2="244" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowHeat)" opacity="0.8"></line>
+            <line x1="12" y1="292" x2="28" y2="292" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowHeat)" opacity="0.8"></line>
+            <line x1="12" y1="340" x2="28" y2="340" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowHeat)" opacity="0.8"></line>
+            <line x1="348" y1="196" x2="332" y2="196" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowHeat)" opacity="0.8"></line>
+            <line x1="348" y1="244" x2="332" y2="244" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowHeat)" opacity="0.8"></line>
+            <line x1="348" y1="292" x2="332" y2="292" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowHeat)" opacity="0.8"></line>
+            <line x1="348" y1="340" x2="332" y2="340" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowHeat)" opacity="0.8"></line>
+
+            <line x1="180" y1="372" x2="180" y2="392" stroke="#8fa3c8" stroke-width="1.4" marker-end="url(#arrowFlow)"></line>
+
+            <rect x="30" y="396" width="300" height="62" rx="8" fill="#0b1322" stroke="#1e2a44"></rect>
+            <text x="44" y="417" font-size="10.5" letter-spacing="1.2" fill="#7c8db5" id="dgmOutHead">EFFLUENT · z = 10 m</text>
+            <text x="44" y="437" font-size="11.5" fill="#e6edf8" id="dgmOut1">1149.9 K · X_CH4 0.8773</text>
+            <text x="44" y="452" font-size="10.5" fill="#a9b8d6" id="dgmOut2">Y_H2 3.1157 · P 19.834 bar</text>
+          </svg>
+        </div>
+
+        <div style="min-width:0">
+          <dl class="specs" id="specs"></dl>
+          <div class="panel" style="margin-top:14px">
+            <div class="panel-head"><h3>Known limitations</h3><span class="lg">condensed from MODEL_CARD.md</span></div>
+            <ol class="limits">
+              <li><strong>Pseudo-first-order pellet model.</strong> Each reaction sees its own Thiele modulus; multicomponent dusty-gas diffusion and external film resistance are not resolved. η is an engineering estimate.</li>
+              <li><strong>Constant heat capacities.</strong> Mean <em>c</em><sub>p</sub> values near 1000 K, not NASA-7 polynomials. Reaction enthalpies are a few kJ/mol off across 700–1200 K.</li>
+              <li><strong>No furnace.</strong> The wall is a prescribed temperature with a film coefficient, not a firebox or a flue-gas model.</li>
+              <li><strong>H2 in the feed.</strong> 5 mol% H2 is carried so the Xu &amp; Froment rate law stays non-singular; the rate uses a 1 mbar H2 floor.</li>
+              <li><strong>Coarse transient grid.</strong> First-order upwind smears the inlet front over roughly 0.3 m. Outlet KPIs are grid-converged; inlet transients are indicative.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2 class="foot-h">Reproduce</h2>
+      <pre><code><span class="c"># from the repository root</span>
+make test        <span class="c"># 21 validation tests</span>
+make run         <span class="c"># steady + profile figure</span>
+make transient   <span class="c"># warm-up + figure</span>
+make repro       <span class="c"># test + regenerate all</span>
+
+<span class="c"># rebuild report/data.js</span>
+python scripts/build_report.py</code></pre>
+    </div>
+    <div>
+      <h2 class="foot-h">About this page</h2>
+      <p class="footer-note">
+        This page is static and has no build step: every plotted value is read at load time from
+        <code>docs/report/data.js</code>, which is generated from the simulator's own output by
+        <code>scripts/build_report.py</code> (documented there as <code>make report</code>).
+        Nothing is hand-typed or simulated in the browser; if the case changes, the page changes with it.
+      </p>
+      <p class="footer-links">
+        <a href="https://github.com/amir2008bai/smr-reactor-surrogate" rel="noopener">Repository</a>
+        <a href="#profile">Profiles</a>
+        <a href="#validation">Tests</a>
+        <a href="#top">Top</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="report/data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var S = window.SMR;
+  if (!S) {
+    var main = document.getElementById('main');
+    var err = document.createElement('p');
+    err.className = 'noscript';
+    err.textContent = 'The case bundle (report/data.js) did not load, so the plots cannot be drawn.';
+    main.insertBefore(err, main.firstChild);
+    return;
+  }
+
+  var st = S.steady, tr = S.transient, kp = S.kpis, geo = S.geometry, feed = S.feed, eqd = S.equilibrium;
+  var SPECIES = [
+    { k: 'CH4', color: '#fb7185' },
+    { k: 'H2O', color: '#38bdf8' },
+    { k: 'CO',  color: '#a78bfa' },
+    { k: 'CO2', color: '#fbbf24' },
+    { k: 'H2',  color: '#34d399' }
+  ];
+  var COL = {
+    text: '#e6edf8', muted: '#a9b8d6', axis: '#7c8db5', soft: '#8fa3c8',
+    grid: '#1b2740', rule: '#1e2a44', panel: '#0e1626', bg: '#070b16',
+    temp: '#fb7185', pres: '#60a5fa', accent: '#22d3ee', accent2: '#a78bfa'
+  };
+  var FS = {
+    tick: '10px Consolas, Menlo, monospace',
+    micro: '9.5px Consolas, Menlo, monospace',
+    label: '11px Consolas, Menlo, monospace'
+  };
+
+  var z0 = st.z[0];
+  var zMax = st.z[st.z.length - 1];
+  var NT = tr.t.length;
+  var NZ = st.z.length;
+
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function fixed(v, n) { return (v == null || !isFinite(v)) ? '–' : Number(v).toFixed(n); }
+  function sci(v) { return (!v || !isFinite(v)) ? '0' : Number(v).toExponential(1); }
+  function fmtTick(v) {
+    if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+    return String(Number(v.toFixed(2)));
+  }
+  function $(id) { return document.getElementById(id); }
+  function setText(id, s) { var el = $(id); if (el) el.textContent = s; }
+
+  function interp(xs, ys, x) {
+    var n = xs.length;
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    var lo = 0, hi = n - 1;
+    while (hi - lo > 1) {
+      var mid = (lo + hi) >> 1;
+      if (xs[mid] <= x) lo = mid; else hi = mid;
+    }
+    var t = (x - xs[lo]) / (xs[hi] - xs[lo] || 1);
+    return ys[lo] + t * (ys[hi] - ys[lo]);
+  }
+
+  var convBed = st.z.map(function (_, i) {
+    var c = st.species.CH4[i], co = st.species.CO[i], co2 = st.species.CO2[i];
+    var sum = c + co + co2;
+    return sum > 0 ? 1 - c / sum : 0;
+  });
+
+  var outletY = {};
+  SPECIES.forEach(function (sp) {
+    outletY[sp.k] = tr.species[sp.k].map(function (row) { return row[row.length - 1]; });
+  });
+  var outletT = tr.T.map(function (row) { return row[row.length - 1]; });
+
+  var maxY = 0;
+  SPECIES.forEach(function (sp) {
+    st.species[sp.k].forEach(function (v) { maxY = Math.max(maxY, v); });
+    tr.species[sp.k].forEach(function (row) { row.forEach(function (v) { maxY = Math.max(maxY, v); }); });
+  });
+  var YTOP = Math.max(10, Math.ceil(maxY * 100 / 10) * 10);
+
+  var T_LO = Math.floor(Math.min(feed.t_in, tr.T[0][0], st.T[0]) / 100) * 100;
+  var T_HI = Math.ceil(Math.max(feed.t_wall, kp.t_out) / 100) * 100;
+  var pmin = Infinity, pmax = -Infinity;
+  st.P.forEach(function (v) { pmin = Math.min(pmin, v); pmax = Math.max(pmax, v); });
+  var P_LO = Math.floor(pmin * 100) / 100 - 0.02;
+  var P_HI = Math.ceil(pmax * 100) / 100 + 0.02;
+
+  /* ---------- small DOM builders ---------- */
+
+  function buildKpis() {
+    var host = $('kpis');
+    var defs = [
+      { label: 'CH4 conversion', value: fixed(kp.x_ch4, 4), sub: 'equilibrium ceiling ' + fixed(kp.x_eq, 4), color: '#fb7185' },
+      { label: 'H2 yield', value: fixed(kp.y_h2, 4), sub: 'mol H2 per mol CH4 fed', color: '#34d399' },
+      { label: 'Outlet temperature', value: fixed(kp.t_out, 1) + ' K', sub: 'wall ' + fixed(feed.t_wall, 0) + ' K', color: COL.temp },
+      { label: 'Pressure drop', value: fixed(kp.dp_bar, 4) + ' bar', sub: fixed(feed.p_in, 3) + ' → ' + fixed(st.P[NZ - 1], 3) + ' bar', color: COL.pres },
+      { label: 'Pellet effectiveness', value: fixed(kp.eta_mean, 3), sub: 'mean η over the bed', color: COL.accent }
+    ];
+    defs.forEach(function (d) {
+      var card = document.createElement('div');
+      card.className = 'kpi';
+      var lab = document.createElement('div');
+      lab.className = 'kpi-label';
+      var dotEl = document.createElement('span');
+      dotEl.className = 'dot';
+      dotEl.style.setProperty('--c', d.color);
+      dotEl.setAttribute('aria-hidden', 'true');
+      lab.appendChild(dotEl);
+      lab.appendChild(document.createTextNode(d.label));
+      var val = document.createElement('div');
+      val.className = 'kpi-value';
+      val.textContent = d.value;
+      var sub = document.createElement('div');
+      sub.className = 'kpi-sub';
+      sub.textContent = d.sub;
+      card.appendChild(lab);
+      card.appendChild(val);
+      card.appendChild(sub);
+      host.appendChild(card);
+    });
+  }
+
+  function buildMeta() {
+    var el = $('buildMeta');
+    var parts = [
+      'case ' + S.meta.case,
+      'fingerprint ' + S.meta.fingerprint,
+      'built ' + S.meta.built,
+      'v' + S.meta.version,
+      'steady ' + fixed(kp.elapsed_s, 2) + ' s / ' + kp.nfev + ' evals',
+      'warm-up ' + fixed(tr.elapsed_s, 2) + ' s / ' + tr.nfev + ' evals'
+    ];
+    parts.forEach(function (p, i) {
+      var sp = document.createElement('span');
+      sp.textContent = p;
+      el.appendChild(sp);
+      if (i < parts.length - 1) {
+        var sep = document.createElement('span');
+        sep.className = 'sep';
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = '·';
+        el.appendChild(sep);
+      }
+    });
+  }
+
+  function buildSpecs() {
+    var dl = $('specs');
+    var defs = [
+      ['Bed length', fixed(geo.length, 1) + ' m'],
+      ['Tube inner diameter', fixed(geo.d_tube, 3) + ' m'],
+      ['Pellet diameter', fixed(geo.dp * 1000, 1) + ' mm'],
+      ['Catalyst mass', fixed(kp.catalyst_kg, 1) + ' kg'],
+      ['Bed voidage', fixed(geo.eps, 2)],
+      ['Wall temperature', fixed(feed.t_wall, 0) + ' K'],
+      ['Wall film coefficient', fixed(feed.h_wall, 0) + ' W/m²K'],
+      ['Steam-to-carbon', fixed(feed.steam_to_carbon, 1) + ' mol/mol'],
+      ['Inlet pressure', fixed(feed.p_in, 1) + ' bar'],
+      ['Inlet temperature', fixed(feed.t_in, 0) + ' K']
+    ];
+    defs.forEach(function (d) {
+      var wrap = document.createElement('div');
+      wrap.className = 'spec';
+      var dt = document.createElement('dt');
+      dt.textContent = d[0];
+      var dd = document.createElement('dd');
+      dd.textContent = d[1];
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+    });
+  }
+
+  function bindDiagram() {
+    setText('dgmSC', fixed(feed.steam_to_carbon, 1));
+    setText('dgmFeedMeta', fixed(feed.t_in, 0) + ' K · ' + fixed(feed.p_in, 1) + ' bar');
+    setText('dgmPreheat', 'PRE-HEATER · ' + fixed(feed.t_in, 0) + ' K');
+    setText('dgmBedHead', 'CATALYST BED · z ' + fixed(z0, 0) + '–' + fixed(zMax, 1) + ' m');
+    setText('dgmBedSpec', fixed(geo.length, 1) + ' m · ' + fixed(geo.d_tube, 3) + ' m ID · ' + fixed(geo.dp * 1000, 1) + ' mm pellets');
+    setText('dgmWall', 'T_wall ' + fixed(feed.t_wall, 0) + ' K');
+    setText('dgmEta', 'pellet diffusion · η = ' + fixed(kp.eta_mean, 3));
+    setText('dgmDp', 'Ergun pressure drop · Δp = ' + fixed(kp.dp_bar, 4) + ' bar');
+    setText('dgmH', 'wall film · h = ' + fixed(feed.h_wall, 0) + ' W/m²K');
+    setText('dgmOutHead', 'EFFLUENT · z = ' + fixed(zMax, 1) + ' m');
+    setText('dgmOut1', fixed(kp.t_out, 1) + ' K · X_CH4 ' + fixed(kp.x_ch4, 4));
+    setText('dgmOut2', 'Y_H2 ' + fixed(kp.y_h2, 4) + ' · P ' + fixed(st.P[NZ - 1], 3) + ' bar');
+    setText('metaVersion', S.meta.version);
+  }
+
+  function bindNumbers() {
+    var bal = kp.balance || {};
+    var balMax = Math.max(Math.abs(bal.C || 0), Math.abs(bal.H || 0), Math.abs(bal.O || 0));
+    setText('valBalance', sci(balMax));
+    setText('valGap', fixed(kp.x_eq - kp.x_ch4, 4));
+    var tmax = Math.max.apply(null, st.T);
+    setText('valTmax', fixed(tmax, 1) + ' K');
+    setText('valTwall', fixed(feed.t_wall, 0) + ' K');
+    var dyMax = 0;
+    SPECIES.forEach(function (sp) {
+      dyMax = Math.max(dyMax, Math.abs(outletY[sp.k][NT - 1] - st.species[sp.k][NZ - 1]));
+    });
+    setText('valDy', sci(dyMax));
+    setText('valDT', fixed(Math.abs(outletT[NT - 1] - st.T[NZ - 1]), 2) + ' K');
+
+    setText('eqCeil', fixed(kp.x_eq, 4));
+    setText('eqOut', fixed(kp.x_ch4, 4));
+    setText('eqGap', fixed(kp.x_eq - kp.x_ch4, 4));
+    setText('eqNote', 'Equilibrium conversion at ' + fixed(feed.p_in, 1) + ' bar and S/C ' + fixed(feed.steam_to_carbon, 1) +
+      ', from the independent equilibrium solver. The marked point is the kinetic outlet at ' + fixed(kp.t_out, 1) + ' K.');
+    setText('eqBody', 'The bed leaves at ' + fixed(kp.t_out, 1) + ' K with X = ' + fixed(kp.x_ch4, 4) +
+      '. Equilibrium at the same temperature and pressure would allow ' + fixed(kp.x_eq, 4) +
+      ' — a gap of ' + fixed(kp.x_eq - kp.x_ch4, 4) + '. The last two metres add about ' +
+      fixed(convBed[convBed.length - 1] - interp(st.z, convBed, zMax - 2), 4) +
+      ', so the outlet is limited by residence time and the shrinking driving force, not by thermodynamics.');
+
+    var h2o0 = st.species.H2O[0] * 100;
+    var h2End = st.species.H2[st.species.H2.length - 1] * 100;
+    var ch4Start = st.species.CH4[0] * 100;
+    var ch4End = st.species.CH4[st.species.CH4.length - 1] * 100;
+    $('profileChart').setAttribute('aria-label',
+      'Line chart of CH4, H2O, CO, CO2 and H2 mole fractions along the catalyst bed. Steam starts at ' + fixed(h2o0, 0) +
+      ' percent, hydrogen ends at ' + fixed(h2End, 0) + ' percent, and methane falls from ' + fixed(ch4Start, 0) +
+      ' to ' + fixed(ch4End, 1) + ' percent.');
+  }
+
+  /* ---------- canvas primitives ---------- */
+
+  function text(ctx, s, x, y, o) {
+    o = o || {};
+    ctx.save();
+    ctx.font = o.font || FS.tick;
+    ctx.fillStyle = o.color || COL.axis;
+    ctx.textAlign = o.align || 'left';
+    ctx.textBaseline = o.baseline || 'alphabetic';
+    if (o.alpha != null) ctx.globalAlpha = o.alpha;
+    ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+
+  function mapping(box, xd, yd) {
+    return {
+      X: function (v) { return box.x + (v - xd[0]) / (xd[1] - xd[0]) * box.w; },
+      Y: function (v) { return box.y + box.h - (v - yd[0]) / (yd[1] - yd[0]) * box.h; }
+    };
+  }
+
+  function ticks(lo, hi, count) {
+    var span = hi - lo;
+    if (!(span > 0)) return [lo];
+    var raw = span / count;
+    var p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var n = raw / p;
+    var s = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    var step = s * p;
+    var out = [];
+    var v = Math.ceil((lo - 1e-9) / step) * step;
+    for (var i = 0; i < 60 && v <= hi + 1e-9; i++) {
+      out.push(Number(v.toFixed(10)));
+      v += step;
+    }
+    return out;
+  }
+
+  function line(ctx, x1, y1, x2, y2, color, w, dash, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = w || 1;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function dot(ctx, x, y, r, color, ring) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    if (ring) {
+      ctx.fillStyle = COL.bg;
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = ring;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function series(ctx, box, m, xs, ys, color, opt) {
+    opt = opt || {};
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(box.x, box.y, box.w, box.h);
+    ctx.clip();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = opt.width || 1.8;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.setLineDash(opt.dash || []);
+    ctx.globalAlpha = opt.alpha == null ? 1 : opt.alpha;
+    ctx.beginPath();
+    for (var i = 0; i < xs.length; i++) {
+      var x = m.X(xs[i]), y = m.Y(ys[i]);
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function fillUnder(ctx, box, m, xs, ys, color, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(box.x, box.y, box.w, box.h);
+    ctx.clip();
+    ctx.beginPath();
+    for (var i = 0; i < xs.length; i++) {
+      var x = m.X(xs[i]), y = m.Y(ys[i]);
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.lineTo(m.X(xs[xs.length - 1]), box.y + box.h);
+    ctx.lineTo(m.X(xs[0]), box.y + box.h);
+    ctx.closePath();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function gridY(ctx, box, m, vals, fmt) {
+    ctx.save();
+    ctx.lineWidth = 1;
+    for (var i = 0; i < vals.length; i++) {
+      var y = Math.round(m.Y(vals[i])) + 0.5;
+      if (y < box.y - 1 || y > box.y + box.h + 1) continue;
+      ctx.strokeStyle = COL.grid;
+      ctx.beginPath();
+      ctx.moveTo(box.x, y);
+      ctx.lineTo(box.x + box.w, y);
+      ctx.stroke();
+      text(ctx, fmt(vals[i]), box.x - 7, y, { align: 'right', baseline: 'middle' });
+    }
+    ctx.restore();
+  }
+
+  function xAxis(ctx, box, m, vals, fmt, opt) {
+    opt = opt || {};
+    ctx.save();
+    ctx.lineWidth = 1;
+    for (var i = 0; i < vals.length; i++) {
+      var x = Math.round(m.X(vals[i])) + 0.5;
+      if (x < box.x - 1 || x > box.x + box.w + 1) continue;
+      ctx.strokeStyle = COL.grid;
+      ctx.beginPath();
+      ctx.moveTo(x, box.y);
+      ctx.lineTo(x, box.y + box.h);
+      ctx.stroke();
+      ctx.strokeStyle = '#26354f';
+      ctx.beginPath();
+      ctx.moveTo(x, box.y + box.h);
+      ctx.lineTo(x, box.y + box.h + 3);
+      ctx.stroke();
+      if (opt.labels !== false) {
+        text(ctx, fmt(vals[i]), x, box.y + box.h + 12, { align: 'center', baseline: 'middle' });
+      }
+    }
+    ctx.strokeStyle = '#26354f';
+    ctx.beginPath();
+    ctx.moveTo(box.x, Math.round(box.y + box.h) + 0.5);
+    ctx.lineTo(box.x + box.w, Math.round(box.y + box.h) + 0.5);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------- chart plumbing ---------- */
+
+  var charts = [];
+  function makeChart(canvas, draw) {
+    var c = { canvas: canvas, ctx: canvas.getContext('2d'), w: 0, h: 0, dpr: 1, draw: draw, box: null };
+    c.render = function () {
+      if (!c.w) return;
+      var ctx = c.ctx;
+      ctx.setTransform(c.dpr, 0, 0, c.dpr, 0, 0);
+      ctx.clearRect(0, 0, c.w, c.h);
+      c.draw(ctx, c.w, c.h);
+    };
+    c.resize = function () {
+      var rect = canvas.getBoundingClientRect();
+      var w = Math.max(1, Math.round(rect.width));
+      var h = Math.max(1, Math.round(rect.height));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      if (w === c.w && h === c.h && dpr === c.dpr) return;
+      c.w = w; c.h = h; c.dpr = dpr;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      c.render();
+    };
+    charts.push(c);
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { c.resize(); });
+      ro.observe(canvas);
+    }
+    return c;
+  }
+
+  /* ---------- profile charts ---------- */
+
+  var state = { visible: { CH4: true, H2O: true, CO: true, CO2: true, H2: true }, ceiling: false, warmSpecies: 'CH4', tIdx: 0 };
+  var mouse = { z: null };
+  var tip = $('profileTip');
+
+  function bandBounds() {
+    var hi = Math.min(1, Math.ceil(kp.x_eq * 20) / 20);
+    return { lo: Number((hi - 0.1).toFixed(2)), hi: Number(hi.toFixed(2)) };
+  }
+
+  function drawProfile(ctx, W, H) {
+    var show = state.ceiling;
+    var box = { x: 46, y: 16, w: Math.max(40, W - 60), h: Math.max(40, H - 16 - 24 - (show ? 104 : 0)) };
+    profileChart.box = box;
+    var xd = [z0, zMax], yd = [0, YTOP];
+    var m = mapping(box, xd, yd);
+
+    text(ctx, 'mol %', box.x, box.y - 6, { font: FS.micro, color: COL.axis });
+    text(ctx, 'z [m]', W - 14, box.y - 6, { font: FS.micro, color: COL.axis, align: 'right' });
+
+    gridY(ctx, box, m, ticks(0, YTOP, 4), function (v) { return fixed(v, 0); });
+    xAxis(ctx, box, m, ticks(z0, zMax, 5), function (v) { return fixed(v, 0); });
+
+    SPECIES.forEach(function (sp) {
+      if (!state.visible[sp.k]) return;
+      series(ctx, box, m, st.z, st.species[sp.k].map(function (v) { return v * 100; }), sp.color, { width: 1.8 });
+    });
+
+    if (mouse.z != null) {
+      var hz = clamp(mouse.z, z0, zMax);
+      var px = m.X(hz);
+      line(ctx, px, box.y, px, box.y + box.h, '#4a648f', 1, [3, 4], 0.9);
+      SPECIES.forEach(function (sp) {
+        if (!state.visible[sp.k]) return;
+        var y = m.Y(interp(st.z, st.species[sp.k], hz) * 100);
+        dot(ctx, px, y, 2.6, sp.color);
+      });
+    }
+
+    if (show) drawConvBand(ctx, H, box);
+  }
+
+  function drawConvBand(ctx, H, mainBox) {
+    var bb = bandBounds();
+    var top = mainBox.y + mainBox.h + 34;
+    var band = { x: mainBox.x, y: top, w: mainBox.w, h: Math.max(48, H - top - 12) };
+    var m = mapping(band, [z0, zMax], [bb.lo, bb.hi]);
+
+    line(ctx, band.x, band.y - 5, band.x + band.w, band.y - 5, COL.rule, 1);
+    text(ctx, 'X_CH4 · zoom ' + fixed(bb.lo, 2) + '–' + fixed(bb.hi, 2), band.x, band.y - 7, { font: FS.micro, color: COL.axis });
+
+    gridY(ctx, band, m, [bb.lo, (bb.lo + bb.hi) / 2, bb.hi], function (v) { return fixed(v, 2); });
+
+    var cy = m.Y(kp.x_eq);
+    line(ctx, band.x, cy, band.x + band.w, cy, COL.text, 1.3, [5, 4], 0.75);
+    text(ctx, 'ceiling ' + fixed(kp.x_eq, 4), band.x + 2, cy + 10, { font: FS.micro, color: COL.text, alpha: 0.9, baseline: 'top' });
+
+    series(ctx, band, m, st.z, convBed, COL.accent, { width: 1.8 });
+    var ox = m.X(zMax), oy = m.Y(convBed[convBed.length - 1]);
+    dot(ctx, ox, oy, 3, COL.accent);
+    text(ctx, 'X ' + fixed(convBed[convBed.length - 1], 4), ox - 2, oy + 11, { align: 'right', baseline: 'top', font: FS.micro, color: COL.muted });
+  }
+
+  function drawTP(ctx, W, H) {
+    var box = { x: 50, y: 16, w: Math.max(40, W - 50 - 54), h: Math.max(40, H - 16 - 24) };
+    tpChart.box = box;
+    var mT = mapping(box, [z0, zMax], [T_LO, T_HI]);
+    var mP = mapping(box, [z0, zMax], [P_LO, P_HI]);
+
+    text(ctx, 'z [m]', W - 14, box.y - 6, { font: FS.micro, color: COL.axis, align: 'right' });
+    gridY(ctx, box, mT, ticks(T_LO, T_HI, 4), function (v) { return fixed(v, 0); });
+
+    var pt = ticks(P_LO, P_HI, 5);
+    pt.forEach(function (v) {
+      text(ctx, fixed(v, 2), box.x + box.w + 7, mP.Y(v), { align: 'left', baseline: 'middle' });
+    });
+    xAxis(ctx, box, mT, ticks(z0, zMax, 5), function (v) { return fixed(v, 0); });
+
+    var wy = mT.Y(feed.t_wall);
+    if (wy > box.y - 1 && wy < box.y + box.h + 1) {
+      line(ctx, box.x, wy, box.x + box.w, wy, COL.axis, 1, [2, 5], 0.6);
+      text(ctx, 'T_wall', box.x + 3, wy - 4, { font: FS.micro, color: COL.axis, alpha: 0.95 });
+    }
+
+    series(ctx, box, mP, st.z, st.P, COL.pres, { width: 1.8 });
+    series(ctx, box, mT, st.z, st.T, COL.temp, { width: 1.9, dash: [6, 4] });
+
+    if (mouse.z != null) {
+      var hz = clamp(mouse.z, z0, zMax);
+      var px = mT.X(hz);
+      line(ctx, px, box.y, px, box.y + box.h, '#4a648f', 1, [3, 4], 0.9);
+      dot(ctx, px, mT.Y(interp(st.z, st.T, hz)), 2.8, COL.temp);
+      dot(ctx, px, mP.Y(interp(st.z, st.P, hz)), 2.8, COL.pres);
+    }
+  }
+
+  /* ---------- warm-up charts ---------- */
+
+  function warmYTop(sp) {
+    var top = 0;
+    st.species[sp.k].forEach(function (v) { top = Math.max(top, v); });
+    tr.species[sp.k].forEach(function (row) { row.forEach(function (v) { top = Math.max(top, v); }); });
+    return Math.max(10, Math.ceil(top * 100 / 10) * 10);
+  }
+
+  function drawWarmProfile(ctx, W, H) {
+    var sp = null;
+    SPECIES.forEach(function (o) { if (o.k === state.warmSpecies) sp = o; });
+    var top = warmYTop(sp);
+    var box = { x: 44, y: 16, w: Math.max(40, W - 58), h: Math.max(40, H - 16 - 24) };
+    var m = mapping(box, [z0, zMax], [0, top]);
+    var i = state.tIdx;
+
+    text(ctx, 'mol %', box.x, box.y - 6, { font: FS.micro, color: COL.axis });
+    text(ctx, 't = ' + fixed(tr.t[i], 0) + ' s', box.x + box.w, box.y - 6, { font: FS.micro, color: COL.muted, align: 'right' });
+
+    gridY(ctx, box, m, ticks(0, top, 4), fmtTick);
+    xAxis(ctx, box, m, ticks(z0, zMax, 5), function (v) { return fixed(v, 0); });
+
+    series(ctx, box, m, st.z, st.species[sp.k].map(function (v) { return v * 100; }), sp.color, { width: 1.2, dash: [3, 3], alpha: 0.45 });
+    series(ctx, box, m, tr.z, tr.species[sp.k][i].map(function (v) { return v * 100; }), sp.color, { width: 1.9 });
+  }
+
+  function drawWarmTemp(ctx, W, H) {
+    var box = { x: 44, y: 16, w: Math.max(40, W - 58), h: Math.max(40, H - 16 - 24) };
+    var m = mapping(box, [z0, zMax], [T_LO, T_HI]);
+    var i = state.tIdx;
+
+    text(ctx, 'T [K]', box.x, box.y - 6, { font: FS.micro, color: COL.axis });
+    text(ctx, 't = ' + fixed(tr.t[i], 0) + ' s', box.x + box.w, box.y - 6, { font: FS.micro, color: COL.muted, align: 'right' });
+
+    gridY(ctx, box, m, ticks(T_LO, T_HI, 4), function (v) { return fixed(v, 0); });
+    xAxis(ctx, box, m, ticks(z0, zMax, 5), function (v) { return fixed(v, 0); });
+
+    var wy = m.Y(feed.t_wall);
+    if (wy > box.y - 1 && wy < box.y + box.h + 1) {
+      line(ctx, box.x, wy, box.x + box.w, wy, COL.axis, 1, [1, 4], 0.5);
+      text(ctx, 'wall', box.x + 3, wy - 4, { font: FS.micro, color: COL.axis, alpha: 0.85 });
+    }
+
+    series(ctx, box, m, st.z, st.T, COL.temp, { width: 1.1, dash: [2, 3], alpha: 0.55 });
+    series(ctx, box, m, tr.z, tr.T[i], COL.temp, { width: 1.9, dash: [6, 4] });
+  }
+
+  function drawWarmSeries(ctx, W, H) {
+    var xs = tr.t;
+    var xd = [xs[0], xs[xs.length - 1]];
+    var labelPad = 24;
+    var gap = 30;
+    var avail = H - 18 - labelPad;
+    var hTop = Math.max(38, (avail - gap) * 0.56);
+    var top = { x: 44, y: 18, w: Math.max(40, W - 58), h: hTop };
+    var bot = { x: 44, y: 18 + hTop + gap, w: top.w, h: Math.max(30, avail - hTop - gap) };
+    var mTop = mapping(top, xd, [0, YTOP]);
+    var mBot = mapping(bot, xd, [T_LO, T_HI]);
+    var i = state.tIdx;
+
+    text(ctx, 'outlet y [%]', top.x, top.y - 6, { font: FS.micro, color: COL.axis });
+    text(ctx, 'T_out [K]', bot.x, bot.y - 7, { font: FS.micro, color: COL.axis });
+    text(ctx, 't [s]', W - 14, bot.y + bot.h - 5, { font: FS.micro, color: COL.axis, align: 'right' });
+
+    gridY(ctx, top, mTop, ticks(0, YTOP, 4), function (v) { return fixed(v, 0); });
+    gridY(ctx, bot, mBot, ticks(T_LO, T_HI, 4), function (v) { return fixed(v, 0); });
+    xAxis(ctx, top, mTop, ticks(xd[0], xd[1], 6), function (v) { return fixed(v, 0); }, { labels: false });
+    xAxis(ctx, bot, mBot, ticks(xd[0], xd[1], 6), function (v) { return fixed(v, 0); });
+
+    SPECIES.forEach(function (sp) {
+      series(ctx, top, mTop, xs, outletY[sp.k].map(function (v) { return v * 100; }), sp.color, { width: 1.5 });
+    });
+    series(ctx, bot, mBot, xs, outletT, COL.temp, { width: 1.6, dash: [5, 4] });
+
+    var px = mTop.X(xs[i]);
+    var pb = mBot.X(xs[i]);
+    line(ctx, px, top.y, px, top.y + top.h, COL.accent, 1, [4, 4], 0.9);
+    line(ctx, px, top.y + top.h, pb, bot.y, COL.accent, 1, [4, 4], 0.3);
+    line(ctx, pb, bot.y, pb, bot.y + bot.h, COL.accent, 1, [4, 4], 0.9);
+
+    SPECIES.forEach(function (sp) {
+      dot(ctx, px, mTop.Y(outletY[sp.k][i] * 100), 2.4, sp.color);
+    });
+    dot(ctx, pb, mBot.Y(outletT[i]), 2.4, COL.temp);
+  }
+
+  /* ---------- equilibrium chart ---------- */
+
+  function drawEq(ctx, W, H) {
+    var box = { x: 48, y: 18, w: Math.max(40, W - 62), h: Math.max(40, H - 18 - 26) };
+    var xd = [eqd.T[0], eqd.T[eqd.T.length - 1]], yd = [0, 1];
+    var m = mapping(box, xd, yd);
+
+    text(ctx, 'X_CH4', box.x, box.y - 6, { font: FS.micro, color: COL.axis });
+    text(ctx, 'T [K]', W - 14, box.y - 6, { font: FS.micro, color: COL.axis, align: 'right' });
+
+    gridY(ctx, box, m, [0, 0.25, 0.5, 0.75, 1], function (v) { return fixed(v, 2); });
+    xAxis(ctx, box, m, ticks(xd[0], xd[1], 6), function (v) { return fixed(v, 0); });
+
+    fillUnder(ctx, box, m, eqd.T, eqd.x, COL.accent, 0.07);
+    series(ctx, box, m, eqd.T, eqd.x, COL.accent, { width: 2 });
+
+    var px = m.X(kp.t_out);
+    var py = m.Y(kp.x_ch4);
+    line(ctx, px, box.y + box.h, px, py, '#3d5479', 1, [3, 4], 0.8);
+    dot(ctx, px, py, 4.6, COL.accent, 1.8);
+    dot(ctx, px, py, 1.6, COL.accent);
+    text(ctx, 'outlet ' + fixed(kp.x_ch4, 4), px - 9, py + 15, { align: 'right', font: FS.micro, color: COL.muted });
+  }
+
+  /* ---------- create charts ---------- */
+
+  var profileChart = makeChart($('profileChart'), drawProfile);
+  var tpChart = makeChart($('tpChart'), drawTP);
+  var warmProfileChart = makeChart($('warmProfile'), drawWarmProfile);
+  var warmTempChart = makeChart($('warmTemp'), drawWarmTemp);
+  var warmSeriesChart = makeChart($('warmSeries'), drawWarmSeries);
+  var eqChart = makeChart($('eqChart'), drawEq);
+
+  function renderProfileCharts() {
+    profileChart.render();
+    tpChart.render();
+  }
+  function renderWarmCharts() {
+    warmProfileChart.render();
+    warmTempChart.render();
+    warmSeriesChart.render();
+  }
+
+  /* ---------- legend chips, toggle, tooltip ---------- */
+
+  function buildSpeciesLegend() {
+    var host = $('speciesLegend');
+    SPECIES.forEach(function (sp) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.style.setProperty('--c', sp.color);
+      b.setAttribute('aria-pressed', 'true');
+      b.setAttribute('aria-label', 'Toggle ' + sp.k + ' series');
+      b.innerHTML = '<span class="dot" aria-hidden="true"></span>' + sp.k;
+      b.addEventListener('click', function () {
+        state.visible[sp.k] = !state.visible[sp.k];
+        b.setAttribute('aria-pressed', String(state.visible[sp.k]));
+        if (mouse.z != null) showTipAtLast();
+        renderProfileCharts();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function profileNote() {
+    if (state.ceiling) {
+      var bb = bandBounds();
+      $('profileNote').textContent = 'CH4 conversion from the carbon balance, zoomed to ' + fixed(bb.lo, 2) + '–' + fixed(bb.hi, 2) +
+        '. At z = ' + fixed(zMax, 1) + ' m the bed reaches ' + fixed(convBed[convBed.length - 1], 4) +
+        ' against a ceiling of ' + fixed(kp.x_eq, 4) + '.';
+    } else {
+      $('profileNote').textContent = 'Hover for values at any z. The ceiling toggle adds the CH4-conversion band beneath the plot.';
+    }
+  }
+
+  function bindCeilingToggle() {
+    var btn = $('ceilingToggle');
+    btn.addEventListener('click', function () {
+      state.ceiling = !state.ceiling;
+      btn.setAttribute('aria-pressed', String(state.ceiling));
+      profileNote();
+      renderProfileCharts();
+    });
+  }
+
+  var lastPointer = { x: 0, y: 0 };
+  function rowHtml(k, v, color) {
+    return '<div class="row"><span class="k"><span class="dot" style="background:' + color + '"></span>' + k + '</span><span class="v">' + v + '</span></div>';
+  }
+
+  function showTip() {
+    if (mouse.z == null) return;
+    var z = mouse.z;
+    var rows = '';
+    SPECIES.forEach(function (sp) {
+      if (!state.visible[sp.k]) return;
+      rows += rowHtml(sp.k, fixed(interp(st.z, st.species[sp.k], z) * 100, 2) + ' %', sp.color);
+    });
+    rows += rowHtml('T gas', fixed(interp(st.z, st.T, z), 1) + ' K', COL.temp);
+    rows += rowHtml('P', fixed(interp(st.z, st.P, z), 3) + ' bar', COL.pres);
+    if (state.ceiling) rows += rowHtml('X CH4', fixed(interp(st.z, convBed, z), 4), COL.accent);
+
+    tip.innerHTML = '<div class="tip-head">z = ' + fixed(z, 2) + ' m</div>' + rows;
+    tip.style.display = 'block';
+    tip.setAttribute('aria-hidden', 'false');
+
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = lastPointer.x + 16, y = lastPointer.y + 16;
+    if (x + tw > window.innerWidth - 8) x = lastPointer.x - tw - 16;
+    if (x < 8) x = 8;
+    if (y + th > window.innerHeight - 8) y = lastPointer.y - th - 16;
+    if (y < 8) y = 8;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+
+  function hideTip() {
+    tip.style.display = 'none';
+    tip.setAttribute('aria-hidden', 'true');
+  }
+
+  function setHover(z, cx, cy) {
+    lastPointer.x = cx;
+    lastPointer.y = cy;
+    mouse.z = clamp(z, z0, zMax);
+    renderProfileCharts();
+    showTip();
+  }
+
+  function clearHover() {
+    if (mouse.z == null) return;
+    mouse.z = null;
+    hideTip();
+    renderProfileCharts();
+  }
+
+  function showTipAtLast() {
+    if (mouse.z != null) showTip();
+  }
+
+  function bindChartHover(canvas, chart) {
+    function onMove(e) {
+      if (!chart.box) return;
+      var r = canvas.getBoundingClientRect();
+      var x = e.clientX - r.left;
+      var z = z0 + clamp((x - chart.box.x) / chart.box.w, 0, 1) * (zMax - z0);
+      setHover(z, e.clientX, e.clientY);
+    }
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerdown', onMove);
+    canvas.addEventListener('pointerleave', clearHover);
+    canvas.addEventListener('pointercancel', clearHover);
+  }
+
+  /* ---------- warm-up controls ---------- */
+
+  var playBtn = $('playBtn');
+  var playLabel = $('playLabel');
+  var slider = $('timeSlider');
+  var timeRead = $('timeRead');
+  var playing = false;
+  var timer = null;
+  var reduceQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function reduced() { return !!(reduceQ && reduceQ.matches); }
+
+  function updateWarmAria() {
+    var sp = state.warmSpecies;
+    var t = tr.t[state.tIdx];
+    $('warmProfile').setAttribute('aria-label', 'Axial ' + sp + ' mole fraction at t = ' + fixed(t, 0) +
+      ' seconds, solid, against the steady-state profile, dashed.');
+  }
+
+  function setTime(i) {
+    state.tIdx = clamp(Math.round(i), 0, NT - 1);
+    slider.value = String(state.tIdx);
+    var t = tr.t[state.tIdx];
+    timeRead.innerHTML = 't = <b>' + fixed(t, 0) + ' s</b> <span class="of">/ ' + fixed(tr.t[NT - 1], 0) + ' s</span>';
+    slider.setAttribute('aria-valuetext', fixed(t, 0) + ' seconds');
+    updateWarmAria();
+    renderWarmCharts();
+  }
+
+  function pausePlay() {
+    playing = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    playBtn.setAttribute('aria-pressed', 'false');
+    if (reduced()) {
+      playLabel.textContent = 'Step';
+      playBtn.setAttribute('aria-label', 'Advance one warm-up snapshot');
+    } else {
+      playLabel.textContent = 'Play';
+      playBtn.setAttribute('aria-label', 'Play warm-up animation');
+    }
+  }
+
+  function startPlay() {
+    if (reduced()) {
+      if (state.tIdx < NT - 1) setTime(state.tIdx + 1);
+      return;
+    }
+    if (playing) return;
+    if (state.tIdx >= NT - 1) setTime(0);
+    playing = true;
+    playBtn.setAttribute('aria-pressed', 'true');
+    playLabel.textContent = 'Pause';
+    playBtn.setAttribute('aria-label', 'Pause warm-up animation');
+    timer = setInterval(function () {
+      if (state.tIdx >= NT - 1) { pausePlay(); return; }
+      setTime(state.tIdx + 1);
+      if (state.tIdx >= NT - 1) pausePlay();
+    }, 250);
+  }
+
+  function bindWarmControls() {
+    slider.max = String(NT - 1);
+    slider.value = '0';
+    slider.addEventListener('input', function () {
+      if (playing) pausePlay();
+      setTime(parseInt(slider.value, 10));
+    });
+    playBtn.addEventListener('click', function () {
+      if (playing) pausePlay(); else startPlay();
+    });
+
+    var chipHost = $('warmChips');
+    var buttons = {};
+    SPECIES.forEach(function (sp) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.style.setProperty('--c', sp.color);
+      b.setAttribute('aria-pressed', String(sp.k === state.warmSpecies));
+      b.setAttribute('aria-label', 'Show ' + sp.k + ' in the warm-up profile');
+      b.innerHTML = '<span class="dot" aria-hidden="true"></span>' + sp.k;
+      b.addEventListener('click', function () {
+        state.warmSpecies = sp.k;
+        SPECIES.forEach(function (o) { buttons[o.k].setAttribute('aria-pressed', String(o.k === sp.k)); });
+        updateWarmAria();
+        warmProfileChart.render();
+      });
+      buttons[sp.k] = b;
+      chipHost.appendChild(b);
+    });
+
+    var seriesLegend = $('seriesLegend');
+    SPECIES.forEach(function (sp) {
+      seriesLegend.insertAdjacentHTML('beforeend', '<span class="lg"><i style="--c:' + sp.color + '"></i>' + sp.k + '</span>');
+    });
+    seriesLegend.insertAdjacentHTML('beforeend', '<span class="lg"><i class="dashed" style="--c:' + COL.temp + '"></i>T_out</span>');
+
+    if (reduceQ) {
+      var onPref = function () { pausePlay(); };
+      if (reduceQ.addEventListener) reduceQ.addEventListener('change', onPref);
+      else if (reduceQ.addListener) reduceQ.addListener(onPref);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && playing) pausePlay();
+    });
+  }
+
+  /* ---------- init ---------- */
+
+  buildKpis();
+  buildMeta();
+  buildSpecs();
+  bindDiagram();
+  bindNumbers();
+  buildSpeciesLegend();
+  bindCeilingToggle();
+  bindWarmControls();
+  bindChartHover($('profileChart'), profileChart);
+  bindChartHover($('tpChart'), tpChart);
+  profileNote();
+  setTime(0);
+  pausePlay();
+
+  window.addEventListener('scroll', function () {
+    if (mouse.z != null) {
+      mouse.z = null;
+      hideTip();
+      renderProfileCharts();
+    }
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    charts.forEach(function (c) { c.resize(); });
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { charts.forEach(function (c) { c.resize(); }); });
+  }
+  requestAnimationFrame(function () {
+    charts.forEach(function (c) { c.resize(); });
+  });
+})();
+</script>
+</body>
+</html>

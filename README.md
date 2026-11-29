@@ -1,4 +1,18 @@
-# SMR reactor: a validated physics core for an ML surrogate
+<div align="center">
+
+<img src="docs/figures/banner.svg" alt="SMR reference reactor simulator — X(CH4) 0.877, Y(H2) 3.116, outlet 1150 K, pressure drop 0.166 bar, pellet effectiveness 0.555" width="100%">
+
+<br>
+
+[![ci](https://github.com/amir2008bai/smr-reactor-surrogate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amir2008bai/smr-reactor-surrogate/actions/workflows/ci.yml)
+[![pages](https://github.com/amir2008bai/smr-reactor-surrogate/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/amir2008bai/smr-reactor-surrogate/actions/workflows/pages.yml)
+![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776ab?logo=python&logoColor=white)
+
+### [Open the interactive report &#8594;](https://amir2008bai.github.io/smr-reactor-surrogate/)
+
+Scrub the warm-up, hover the profiles, read the validation claims — every number on the page is generated from the simulator, none is typed by hand.
+
+</div>
 
 Steady-state and transient model of an industrial steam methane reforming (SMR)
 tube, written to be the **reference simulator** against which an ML surrogate can
@@ -54,6 +68,7 @@ python -m pip install numpy scipy pyyaml matplotlib   # already present in most 
 make test        # 21 validation tests
 make run         # JSON summary + steady profile figure
 make transient   # warm-up figure + transient JSON summary
+make report      # rebuild docs/report/data.js for the interactive page
 make repro       # wipe artifacts, test, regenerate everything
 ```
 
@@ -62,6 +77,9 @@ make repro       # wipe artifacts, test, regenerate everything
 ```json
 {"x_ch4": 0.877, "y_h2": 3.116, "t_out": 1149.9, "dp_bar": 0.166, "eta_mean": 0.555, ...}
 ```
+
+To read the report locally, open `docs/index.html` after `make report`; it needs
+no server and no network.
 
 ## What the tests actually assert
 
@@ -78,17 +96,21 @@ make repro       # wipe artifacts, test, regenerate everything
 ## Repository layout
 
 ```
-smr/kinetics.py      reactions, Xu & Froment rates, equilibrium constants
-smr/thermo.py        heat capacities and reaction enthalpies
-smr/pellet.py        Thiele modulus and effectiveness factor
-smr/reactor.py       steady-state balances, Ergun, atom balance check
-smr/transient.py     finite-volume transient solver
-smr/equilibrium.py   independent equilibrium solver
-smr/config.py        case configuration with artifact fingerprint
-cases/smr_1d.yaml    the base case, versioned by hash
-scripts/run_case.py  CLI: simulate, print, plot
+smr/kinetics.py           reactions, Xu & Froment rates, equilibrium constants
+smr/thermo.py             heat capacities and reaction enthalpies
+smr/pellet.py             Thiele modulus and effectiveness factor
+smr/reactor.py            steady-state balances, Ergun, atom balance check
+smr/transient.py          finite-volume transient solver
+smr/equilibrium.py        independent equilibrium solver
+smr/config.py             case configuration with artifact fingerprint
+cases/smr_1d.yaml         the base case, versioned by hash
+scripts/run_case.py       CLI: simulate, print, plot
 scripts/run_transient.py  CLI: warm-up run, time series, profile comparison
-tests/               21 validation tests, stdlib unittest
+scripts/style.py          shared figure theme (same palette as the report)
+scripts/build_report.py   packs profiles + KPIs into docs/report/data.js
+docs/index.html           interactive report, published on GitHub Pages
+tests/                    21 validation tests, stdlib unittest
+.github/workflows/        ci (tests) and pages (report deploy)
 ```
 
 ## Known limitations (honest list)
@@ -126,6 +148,7 @@ tests/               21 validation tests, stdlib unittest
 фактор эффективности гранулы по числу Тиле, независимый решатель равновесия,
 стационарная и переходная (прогрев) модели, 21 тест, атомные балансы закрываются
 до 1e-15. Это эталон, на который дальше будет обучаться и проверяться ML-суррогат.
+Интерактивный отчёт со всеми профилями — по ссылке выше.
 
 ## References
 
@@ -133,5 +156,5 @@ tests/               21 validation tests, stdlib unittest
   shift: I. Intrinsic kinetics.* AIChE J. 35 (1989) 88–96.
   doi:10.1002/aic.690350109
 - Ergun, S. *Fluid flow through packed columns.* Chem. Eng. Prog. 48 (1952) 89–94.
-- Thiele, E.W. *Relation between catalytic activity and size of particle.*
+- Thiele, E.W. *Relation between catalytic activity and particle size.*
   Ind. Eng. Chem. 31 (1939) 916–920.
