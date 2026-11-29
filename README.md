@@ -10,7 +10,7 @@
 
 ### [Open the interactive report &#8594;](https://amir2008bai.github.io/smr-reactor-surrogate/)
 
-Scrub the warm-up, hover the profiles, read the validation claims — every number on the page is generated from the simulator, none is typed by hand.
+Scrub the warm-up, spin the tube in 3-D, hover the profiles, read the validation claims — every number on the page is generated from the simulator, none is typed by hand.
 
 </div>
 
@@ -109,6 +109,7 @@ scripts/run_transient.py  CLI: warm-up run, time series, profile comparison
 scripts/style.py          shared figure theme (same palette as the report)
 scripts/build_report.py   packs profiles + KPIs into docs/report/data.js
 docs/index.html           interactive report, published on GitHub Pages
+docs/viewer3d.js          rotatable cutaway tube (software 3-D on a 2-D canvas)
 tests/                    21 validation tests, stdlib unittest
 .github/workflows/        ci (tests) and pages (report deploy)
 ```

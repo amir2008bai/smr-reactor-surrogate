@@ -160,6 +160,23 @@
   .chip[aria-pressed="true"] .dot{ opacity:1; }
   .chip.ghost[aria-pressed="true"]{ color:var(--accent); border-color:var(--accent); background:#0d1e2b; }
   .chip.ghost[aria-pressed="true"] .dot{ background:var(--accent); }
+
+  .toolbar-right{ display:flex; gap:8px; margin-left:auto; flex-wrap:wrap; }
+  .viewer-host{ position:relative; margin:12px 0 0; }
+  .viewer3d-canvas{
+    display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line);
+    background:#080d18; cursor:grab; touch-action:none;
+  }
+  .viewer3d-canvas:active{ cursor:grabbing; }
+  .viewer3d-canvas:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .viewer-state{ font:11px/1 var(--mono); letter-spacing:.09em; text-transform:uppercase; color:var(--axis); }
+  .viewer-transport{ display:flex; align-items:center; gap:14px; margin-top:12px; }
+  .viewer-transport[hidden]{ display:none; }
+  .viewer-scale{ display:flex; align-items:center; gap:10px; margin-top:12px; font:11px/1 var(--mono); color:var(--axis); }
+  .viewer-bar{
+    flex:1; height:8px; border-radius:4px; border:1px solid var(--line);
+    background:linear-gradient(90deg,#0f2c52,#1d6fa8,#22d3ee,#fbbf24,#fb7185);
+  }
   .toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:2px 0 10px; }
   .toolbar .to-right{ margin-left:auto; }
   .mini-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; margin-bottom:6px; min-width:0; }
@@ -332,6 +349,7 @@
       <b>SMR</b><span class="brand-mid" aria-hidden="true">·</span><span>reference reactor simulator</span>
     </a>
     <nav class="nav" aria-label="Page sections">
+      <a href="#reactor3d">3-D</a>
       <a href="#profile">Along the bed</a>
       <a href="#warmup">Warm-up</a>
       <a href="#ceiling">Ceiling</a>
@@ -368,9 +386,59 @@
       <noscript><p class="noscript">The profiles and KPI strip on this page are drawn from <code>report/data.js</code> by inline JavaScript. Enable scripting to see them; the text content below still describes the model.</p></noscript>
     </section>
 
-    <section class="section" id="profile" aria-labelledby="profile-title">
+    <section class="section" id="reactor3d" aria-labelledby="reactor3d-title">
       <div class="section-head">
         <span class="num" aria-hidden="true">01</span>
+        <div>
+          <h2 id="reactor3d-title">The tube, in 3-D</h2>
+          <p class="deck">
+            A quarter of the wall is cut away, so the bed itself is on show. Drag to orbit, scroll to zoom, arrow keys
+            work too. The colour is the computed axial field, not decoration: switch the quantity, or run the warm-up
+            and watch the reaction front travel down the tube.
+          </p>
+        </div>
+      </div>
+      <div class="panel viewer-panel">
+        <div class="panel-head">
+          <h3>Reformer tube · 10 m of catalyst</h3>
+          <span class="viewer-state" id="viewerState">steady state</span>
+        </div>
+        <div class="toolbar">
+          <div class="legend viewer-chips" id="viewerChips" role="group" aria-label="Field mapped onto the tube">
+            <button type="button" class="chip" data-var="T" aria-pressed="true" style="--c:var(--temp)"><span class="dot" aria-hidden="true"></span>Temperature</button>
+            <button type="button" class="chip" data-var="CH4" aria-pressed="false" style="--c:var(--ch4)"><span class="dot" aria-hidden="true"></span>CH4</button>
+            <button type="button" class="chip" data-var="H2O" aria-pressed="false" style="--c:var(--h2o)"><span class="dot" aria-hidden="true"></span>H2O</button>
+            <button type="button" class="chip" data-var="H2" aria-pressed="false" style="--c:var(--h2)"><span class="dot" aria-hidden="true"></span>H2</button>
+            <button type="button" class="chip" data-var="CO" aria-pressed="false" style="--c:var(--co)"><span class="dot" aria-hidden="true"></span>CO</button>
+            <button type="button" class="chip" data-var="CO2" aria-pressed="false" style="--c:var(--co2)"><span class="dot" aria-hidden="true"></span>CO2</button>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="chip ghost" id="viewerMode" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Warm-up</button>
+            <button type="button" class="chip ghost" id="viewerReset">Reset view</button>
+          </div>
+        </div>
+        <div class="viewer-host" id="viewer3d"></div>
+        <div class="viewer-transport" id="viewerTransport" hidden>
+          <div class="slider-wrap">
+            <input type="range" id="viewerSlider" min="0" max="60" step="1" value="60" aria-label="Warm-up instant shown in the model">
+          </div>
+          <span class="time-read" id="viewerTime">t = <b>3000 s</b></span>
+        </div>
+        <div class="viewer-scale">
+          <span id="viewerMin">800 K</span>
+          <span class="viewer-bar" id="viewerBar" aria-hidden="true"></span>
+          <span id="viewerMax">1150 K</span>
+        </div>
+        <p class="note">
+          The field runs along the same 41 axial nodes as the charts below; the cut faces are the wall cross-section.
+          One finger drags on a phone, a double-click puts the camera back.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="profile" aria-labelledby="profile-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">02</span>
         <div>
           <h2 id="profile-title">Along the bed</h2>
           <p class="deck">
@@ -413,7 +481,7 @@
 
     <section class="section" id="warmup" aria-labelledby="warmup-title">
       <div class="section-head">
-        <span class="num" aria-hidden="true">02</span>
+        <span class="num" aria-hidden="true">03</span>
         <div>
           <h2 id="warmup-title">Warm-up</h2>
           <p class="deck">
@@ -471,7 +539,7 @@
 
     <section class="section" id="ceiling" aria-labelledby="ceiling-title">
       <div class="section-head">
-        <span class="num" aria-hidden="true">03</span>
+        <span class="num" aria-hidden="true">04</span>
         <div>
           <h2 id="ceiling-title">Thermodynamic ceiling</h2>
           <p class="deck">
@@ -508,7 +576,7 @@
 
     <section class="section" id="validation" aria-labelledby="validation-title">
       <div class="section-head">
-        <span class="num" aria-hidden="true">04</span>
+        <span class="num" aria-hidden="true">05</span>
         <div>
           <h2 id="validation-title">Validation</h2>
           <p class="deck">
@@ -561,7 +629,7 @@
 
     <section class="section" id="model" aria-labelledby="model-title">
       <div class="section-head">
-        <span class="num" aria-hidden="true">05</span>
+        <span class="num" aria-hidden="true">06</span>
         <div>
           <h2 id="model-title">Model</h2>
           <p class="deck">
@@ -690,6 +758,7 @@ python scripts/build_report.py</code></pre>
 </footer>
 
 <script src="report/data.js"></script>
+<script src="viewer3d.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1577,6 +1646,74 @@ python scripts/build_report.py</code></pre>
   requestAnimationFrame(function () {
     charts.forEach(function (c) { c.resize(); });
   });
+
+  /* ---------- 3-D reactor ---------- */
+  (function () {
+    var host = $('viewer3d');
+    if (!host || !window.SMR3D) return;
+    var view = window.SMR3D.mount(host, S, { variable: 'T' });
+    if (!view) return;
+
+    var chips = $('viewerChips');
+    var modeBtn = $('viewerMode');
+    var transport = $('viewerTransport');
+    var slider = $('viewerSlider');
+    var timeOut = $('viewerTime');
+    var stateOut = $('viewerState');
+    var warm = false;
+
+    function syncLegend() {
+      var r = view.range();
+      var bar = $('viewerBar');
+      if (bar) bar.style.background = view.cssGradient();
+      setText('viewerMin', fixed(r.min, r.decimals) + ' ' + r.unit);
+      setText('viewerMax', fixed(r.max, r.decimals) + ' ' + r.unit);
+    }
+
+    function timeLabel(i) {
+      if (!timeOut) return;
+      timeOut.innerHTML = 't = <b>' + fixed(S.transient.t[i], 0) + ' s</b>';
+    }
+
+    if (chips) {
+      Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function (chip) {
+        chip.addEventListener('click', function () {
+          Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function (c) {
+            c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+          });
+          view.setVariable(chip.getAttribute('data-var'));
+          syncLegend();
+        });
+      });
+    }
+
+    function setMode(on) {
+      warm = on;
+      if (modeBtn) modeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (transport) transport.hidden = !on;
+      if (stateOut) stateOut.textContent = on ? 'warm-up' : 'steady state';
+      view.setSnapshot(on && slider ? Number(slider.value) : null);
+      if (on && slider) timeLabel(Number(slider.value));
+      syncLegend();
+    }
+
+    if (modeBtn) modeBtn.addEventListener('click', function () { setMode(!warm); });
+
+    if (slider) {
+      slider.max = String(S.transient.t.length - 1);
+      slider.value = slider.max;
+      slider.addEventListener('input', function () {
+        var i = Number(slider.value);
+        view.setSnapshot(i);
+        timeLabel(i);
+      });
+    }
+
+    var resetBtn = $('viewerReset');
+    if (resetBtn) resetBtn.addEventListener('click', function () { view.resetView(); });
+
+    setMode(false);
+  })();
 })();
 </script>
 </body>
