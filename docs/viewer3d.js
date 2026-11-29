@@ -31,7 +31,8 @@
 
   var NTH = 36;                           // facets around the tube (10° each)
   var NZ = 32;                            // facets along the bed
-  var CUT_FROM = 3, CUT_TO = 15;          // 30°..150° removed: the bed window
+  var TH0 = Math.PI / NTH;                // half-facet phase: puts a facet edge
+  var CUT_FROM = 3, CUT_TO = 15;          // on 30° and 150°, a 120° bed window
 
   var WALL_Z = -1.00;                     // back wall of the firebox
   var WALL_X = 1.58;                      // side walls
@@ -41,7 +42,9 @@
 
   /* ---- colour ---------------------------------------------------------- */
 
-  var RAMP_T = [[0, '#0f2c52'], [0.35, '#1d6fa8'], [0.6, '#22d3ee'], [0.82, '#fbbf24'], [1, '#fb7185']];
+  // thermal (incandescent) ramp: cold catalyst is dull, hot catalyst glows
+  var RAMP_T = [[0, '#2b1b46'], [0.30, '#7a2c58'], [0.55, '#c2452f'],
+    [0.78, '#f08a24'], [1, '#ffe6a3']];
   var SPECIES_EDGE = { CH4: '#fb7185', H2O: '#38bdf8', CO: '#a78bfa', CO2: '#fbbf24', H2: '#34d399' };
 
   function hexToRgb(hex) {
@@ -132,8 +135,8 @@
 
   /* ---- collision-free catalyst lattice (built once) -------------------- */
 
-  var PELLET_STEP = 0.118;
-  var PELLET_R = 0.064;
+  var PELLET_STEP = 0.090;
+  var PELLET_R = 0.050;
   var PELLETS = (function () {
     var out = [];
     var rows = Math.floor((TUBE_H - 0.16) / PELLET_STEP);
@@ -181,6 +184,7 @@
 
     var varKey = opts.variable || 'T';
     var snapshot = null;
+    var animT = 0;                 // seconds of animation time, drives flame flicker
     var yaw = 0.15, pitch = 0.20, dist = 5.7;
     var dragging = false, lastX = 0, lastY = 0;
     var autoRotate = true, raf = null, lastDraw = 0;
@@ -236,6 +240,21 @@
       return s[i0] + (s[i1] - s[i0]) * (vi - i0);
     }
 
+    // canvas gradients, with a flat-colour fallback for contexts that lack them
+    function vGrad(y0, y1, stops) {
+      if (!ctx.createLinearGradient) return null;
+      var g = ctx.createLinearGradient(0, y0, 0, y1);
+      for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+      return g;
+    }
+
+    function cGrad(cx, cy, r, stops) {
+      if (!ctx.createRadialGradient) return null;
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, r));
+      for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+      return g;
+    }
+
     function resize() {
       var rect = host.getBoundingClientRect ? host.getBoundingClientRect() : null;
       var w = Math.max(240, Math.round((rect && rect.width) || host.clientWidth || 640));
@@ -282,7 +301,7 @@
         return dist - rotPoint(p, cy, sy, cp, sp)[2];
       }
 
-      function add(pts3, rgb, shade, at, alpha) {
+      function add(pts3, rgb, shade, at, alpha, grad) {
         var pr = [], d = 0;
         for (var i = 0; i < pts3.length; i++) {
           var q = project(pts3[i]);
@@ -294,6 +313,7 @@
           pts: pr, rgb: rgb,
           shade: shade == null ? 1 : shade,
           alpha: alpha == null ? 1 : alpha,
+          grad: grad || null,
           depth: at != null ? at : d / pts3.length
         });
       }
@@ -356,8 +376,18 @@
           var xb = Math.min(WALL_X, -WALL_X + (c0 + 1) * bw + off);
           if (xb - xa < 2e-3) continue;
           var y0 = Y_B + r0 * bh, y1 = y0 + bh;
-          var tone = 0.72 + 0.30 * (((r0 * 7 + c0 * 3) % 5) / 4);
-          add([[xa, y1, WALL_Z], [xb, y1, WALL_Z], [xb, y0, WALL_Z], [xa, y0, WALL_Z]], REFRACT, tone);
+          var yMid = (y0 + y1) / 2, xMid = (xa + xb) / 2;
+          // bricks near the flames are baked brighter, and the wall darkens to
+          // the floor: flat brown panels are what made the furnace look fake
+          var dBurn = Math.min(
+            Math.sqrt((xMid - BURNER_X) * (xMid - BURNER_X) * 1.5 + Math.pow(yMid - BURNER_Y + 0.55, 2)),
+            Math.sqrt((xMid + BURNER_X) * (xMid + BURNER_X) * 1.5 + Math.pow(yMid - BURNER_Y + 0.55, 2))
+          );
+          var warm = Math.max(0, 1 - dBurn / 1.75) * 0.34;
+          var tone = (0.74 + 0.28 * (((r0 * 7 + c0 * 3) % 5) / 4)) *
+            (0.56 + 0.44 * (yMid - Y_B) / TUBE_H);
+          add([[xa, y1, WALL_Z], [xb, y1, WALL_Z], [xb, y0, WALL_Z], [xa, y0, WALL_Z]],
+            mix(REFRACT, hexToRgb('#d96a20'), warm), tone);
         }
       }
       [-WALL_X, WALL_X].forEach(function (x, i) {
@@ -368,67 +398,163 @@
             var wz0 = WALL_Z + (zSpan * wc) / 3 + ((wr % 2) ? zSpan / 12 : 0);
             var wz1 = Math.min(FRONT_Z, WALL_Z + (zSpan * (wc + 1)) / 3 + ((wr % 2) ? zSpan / 12 : 0));
             if (wz1 - wz0 < 2e-3) continue;
-            var wtone = (i === 0 ? 0.60 : 0.46) + 0.10 * (((wr * 5 + wc * 2) % 4) / 3);
+            var wtone = ((i === 0 ? 0.62 : 0.48) + 0.10 * (((wr * 5 + wc * 2) % 4) / 3)) *
+              (0.58 + 0.42 * (wy1 - Y_B) / TUBE_H);
             add([[x, wy1, wz0], [x, wy1, wz1], [x, wy0, wz1], [x, wy0, wz0]], REFRACT, wtone);
           }
         }
       });
       add([[-WALL_X, Y_B, WALL_Z], [WALL_X, Y_B, WALL_Z], [WALL_X, Y_B, FRONT_Z], [-WALL_X, Y_B, FRONT_Z]],
-        REFRACT, 0.68);
+        mix(REFRACT, hexToRgb('#8a4a20'), 0.25), 0.44);
       add([[-WALL_X, Y_T, WALL_Z], [-0.50, Y_T, WALL_Z], [-0.50, Y_T, FRONT_Z], [-WALL_X, Y_T, FRONT_Z]],
-        REFRACT, 0.95);
+        mix(REFRACT, hexToRgb('#c25a1c'), 0.30), 0.72);
       add([[0.50, Y_T, WALL_Z], [WALL_X, Y_T, WALL_Z], [WALL_X, Y_T, FRONT_Z], [0.50, Y_T, FRONT_Z]],
-        REFRACT, 0.95);
+        mix(REFRACT, hexToRgb('#c25a1c'), 0.30), 0.72);
+
+      /* --- heat filling the firebox --------------------------------------- */
+
+      var fgY = Y_B + 0.60 * TUBE_H;
+      var fgC = project([0, fgY, WALL_Z + 0.04]);
+      if (fgC) {
+        var fgPts = [], FG = 24;
+        for (var fgi = 0; fgi < FG; fgi++) {
+          var fga = (TAU * fgi) / FG;
+          fgPts.push([Math.cos(fga) * 1.60, fgY + Math.sin(fga) * 1.80, WALL_Z + 0.04]);
+        }
+        add(fgPts, null, 1, depthOf([0, fgY, WALL_Z]) - 0.002, 1, {
+          type: 'c', cx: fgC.x, cy: fgC.y, r: (1.85 * f) / fgC.z,
+          stops: [[0, 'rgba(255,126,46,0.16)'], [0.5, 'rgba(198,80,26,0.07)'], [1, 'rgba(120,40,10,0)']]
+        });
+      }
 
       /* --- top-fired burners and their flames ----------------------------- */
 
-      [-BURNER_X, BURNER_X].forEach(function (bx) {
-        addCyl([bx, Y_T + 0.04, BURNER_Z], [bx, BURNER_Y, BURNER_Z], 0.062, 10, STEEL_DARK, 1, false);
+      // a flame outline in the plane of the burner: two mirrored sides, tapering
+      // to a point, with a slow sway; `len` and `wid` come from the flicker clock
+      function flamePts(bx, yTop, len, wid, lean, segments, phase, seed) {
+        var pts = [], N = segments, i, t, yy, rr, rag;
+        var yBot = yTop - len;
+        for (i = 0; i <= N; i++) {
+          t = i / N;
+          yy = yTop + (yBot - yTop) * t;
+          // ragged, travelling pinch: the silhouette breathes instead of being a cone
+          rag = 1 + 0.22 * Math.sin(t * 11 + phase + seed) * Math.sin(t * 4.3 - phase * 0.7);
+          rr = wid * Math.pow(1 - t, 0.55) *
+            (1 + 0.24 * Math.sin(Math.PI * Math.min(1, t * 1.15))) * rag;
+          pts.push([bx - rr + lean * t * t, yy, BURNER_Z]);
+        }
+        for (i = N; i >= 0; i--) {
+          t = i / N;
+          yy = yTop + (yBot - yTop) * t;
+          rag = 1 + 0.22 * Math.sin(t * 9.7 + phase * 1.3 - seed) * Math.sin(t * 3.7 + phase * 0.9);
+          rr = wid * Math.pow(1 - t, 0.55) *
+            (1 + 0.24 * Math.sin(Math.PI * Math.min(1, t * 1.15))) * rag;
+          pts.push([bx + rr + lean * t * t, yy, BURNER_Z]);
+        }
+        return { pts: pts, yTop: yTop, yBot: yBot };
+      }
 
-        // furnace glare on the refractory behind the flame
-        // light thrown onto the refractory behind the flame: soft nested ellipses
-        var gCy = BURNER_Y - 0.42;
-        [[0.46, 0.66, '#a8400f', 0.13], [0.33, 0.50, '#d1550f', 0.13], [0.21, 0.34, '#f0791c', 0.12]]
-          .forEach(function (G, gi) {
-            var ptsG = [], NG = 14, i2, aa;
-            for (i2 = 0; i2 < NG; i2++) {
-              aa = (TAU * i2) / NG;
-              ptsG.push([bx + Math.cos(aa) * G[0], gCy + Math.sin(aa) * G[1], BURNER_Z + 0.03]);
-            }
-            add(ptsG, hexToRgb(G[2]), 1,
-              depthOf([bx, gCy, BURNER_Z]) + 0.01 - gi * 0.004, G[3]);
+      [-BURNER_X, BURNER_X].forEach(function (bx, bi) {
+        addCyl([bx, Y_T + 0.06, BURNER_Z], [bx, BURNER_Y, BURNER_Z], 0.062, 10, STEEL_DARK, 1, false);
+
+        // three detuned sines: cheap turbulence, no random, so it loops smoothly
+        var ph = bi * 2.3;
+        var f1 = Math.sin(animT * 5.1 + ph) * 0.5 + Math.sin(animT * 8.7 + ph * 1.7) * 0.3 +
+          Math.sin(animT * 13.3 + ph) * 0.2;
+        var f2 = Math.sin(animT * 6.7 + ph * 1.3) * 0.5 + Math.sin(animT * 11.1 + ph) * 0.5;
+
+        // furnace light thrown on the refractory, pulsing with the flame
+        var gCy = BURNER_Y - 0.40, gRx = 0.52, gRy = 0.74;
+        var pulse = Math.round((0.80 + 0.20 * f1) * 100) / 100;
+        var gpc = project([bx, gCy, BURNER_Z + 0.03]);
+        if (gpc) {
+          var ep = [], NG = 18;
+          for (var gi2 = 0; gi2 < NG; gi2++) {
+            var aa2 = (TAU * gi2) / NG;
+            ep.push([bx + Math.cos(aa2) * gRx, gCy + Math.sin(aa2) * gRy, BURNER_Z + 0.03]);
+          }
+          add(ep, null, 1, depthOf([bx, gCy, BURNER_Z]) + 0.01, 1, {
+            type: 'c', cx: gpc.x, cy: gpc.y, r: (gRy * f) / gpc.z * 1.25,
+            stops: [
+              [0, 'rgba(255,150,54,' + (0.30 * pulse) + ')'],
+              [0.45, 'rgba(214,92,26,' + (0.15 * pulse) + ')'],
+              [1, 'rgba(120,40,10,0)']
+            ]
           });
+        }
 
-        var layers = [
-          [0.098, 0.00, 0.53, '#a8400f', 0.55],
-          [0.072, 0.03, 0.60, '#dd5a10', 0.65],
-          [0.046, 0.08, 0.67, '#f7a41e', 0.85],
-          [0.020, 0.14, 0.74, '#fff1c4', 1.00]
-        ];
-        layers.forEach(function (L, li) {
-          var rmax = L[0], yTop = BURNER_Y - L[1], yBot = Y_B + L[2] * TUBE_H;
-          var pts = [], N = 8, i, t, yy, rr;
-          for (i = 0; i <= N; i++) {
-            t = i / N;
-            yy = yTop + (yBot - yTop) * t;
-            rr = rmax * Math.pow(1 - t, 0.6) * (1 + 0.18 * Math.sin(Math.PI * t));
-            pts.push([bx - rr, yy, BURNER_Z]);
+        var yTopF = BURNER_Y - 0.02;
+        var lenF = (0.50 + 0.05 * f1) * TUBE_H;
+        var widF = 0.105 * (1 + 0.07 * f2);
+        var leanF = 0.035 * f2;
+        var pA = animT * 2.2 + bi * 3.1;
+
+        // soft halo: a wide, faint body around the flame kills the hard silhouette
+        var halo = flamePts(bx, yTopF, lenF * 1.16, widF * 1.85, leanF * 1.5, 12, pA * 0.7, 0.8);
+        var hT = project([bx, halo.yTop, BURNER_Z]);
+        var hB = project([bx, halo.yBot, BURNER_Z]);
+        if (hT && hB) {
+          add(halo.pts, null, 1, depthOf([bx, (halo.yTop + halo.yBot) / 2, BURNER_Z]) + 0.01, 1, {
+            type: 'v', y0: hT.y, y1: hB.y,
+            stops: [
+              [0, 'rgba(255,226,164,0.30)'],
+              [0.35, 'rgba(252,164,52,0.18)'],
+              [1, 'rgba(150,44,8,0)']
+            ]
+          });
+        }
+
+        // outer flame: yellow-white at the burner, fading out at the tip
+        var outer = flamePts(bx, yTopF, lenF, widF, leanF, 14, pA, 0.35);
+        var oT = project([bx, outer.yTop, BURNER_Z]);
+        var oB = project([bx, outer.yBot, BURNER_Z]);
+        if (oT && oB) {
+          add(outer.pts, null, 1, depthOf([bx, (outer.yTop + outer.yBot) / 2, BURNER_Z]), 1, {
+            type: 'v', y0: oT.y, y1: oB.y,
+            stops: [
+              [0, 'rgba(255,248,214,0.90)'],
+              [0.14, 'rgba(255,208,112,0.86)'],
+              [0.40, 'rgba(247,146,26,0.78)'],
+              [0.72, 'rgba(186,56,10,0.42)'],
+              [1, 'rgba(110,22,6,0)']
+            ]
+          });
+        }
+
+        // hot core, shorter and brighter
+        var core = flamePts(bx, yTopF, lenF * 0.52, widF * 0.52, leanF * 0.7, 10, pA * 1.6, 1.1);
+        var cT = project([bx, core.yTop, BURNER_Z]);
+        var cB = project([bx, core.yBot, BURNER_Z]);
+        if (cT && cB) {
+          add(core.pts, null, 1, depthOf([bx, (core.yTop + core.yBot) / 2, BURNER_Z]) - 0.02, 1, {
+            type: 'v', y0: cT.y, y1: cB.y,
+            stops: [
+              [0, 'rgba(255,255,244,0.95)'],
+              [0.35, 'rgba(255,229,150,0.80)'],
+              [1, 'rgba(255,170,60,0)']
+            ]
+          });
+        }
+
+        // cold blue root where the gas leaves the nozzle
+        var bpc = project([bx, BURNER_Y - 0.08, BURNER_Z]);
+        if (bpc) {
+          var bp = [];
+          for (var bi2 = 0; bi2 < 12; bi2++) {
+            var ab = (TAU * bi2) / 12;
+            bp.push([bx + Math.cos(ab) * 0.080, BURNER_Y - 0.08 + Math.sin(ab) * 0.055, BURNER_Z]);
           }
-          for (i = N; i >= 0; i--) {
-            t = i / N;
-            yy = yTop + (yBot - yTop) * t;
-            rr = rmax * Math.pow(1 - t, 0.6) * (1 + 0.18 * Math.sin(Math.PI * t));
-            pts.push([bx + rr, yy, BURNER_Z]);
-          }
-          add(pts, hexToRgb(L[3]), 1,
-            depthOf([bx, (yTop + yBot) / 2, BURNER_Z]) - (3 - li) * 0.03, L[4]);
-        });
+          add(bp, null, 1, depthOf([bx, BURNER_Y - 0.08, BURNER_Z]) - 0.03, 1, {
+            type: 'c', cx: bpc.x, cy: bpc.y, r: (0.085 * f) / bpc.z,
+            stops: [[0, 'rgba(150,200,255,0.55)'], [0.6, 'rgba(90,140,230,0.22)'], [1, 'rgba(60,100,200,0)']]
+          });
+        }
       });
 
       /* --- the tube: outer shell, bed wall, cut faces --------------------- */
 
       var step = TAU / NTH, yStep = TUBE_H / NZ;
-      var cA = CUT_FROM * step, cB = CUT_TO * step;
+      var cA = CUT_FROM * step + TH0, cB = CUT_TO * step + TH0;
 
       // the metal itself runs hot over the fired section, so the shell picks up
       // a warm glow where the bed is hot (a real reformer tube glows dull red)
@@ -450,17 +576,26 @@
         var rgbShell = shellRgb((ya + yb) / 2);
         for (var b = 0; b < NTH; b++) {
           if (b >= CUT_FROM && b < CUT_TO) continue;
-          var t0 = b * step, t1 = t0 + step, tm = (t0 + t1) / 2;
+          var t0 = b * step + TH0, t1 = t0 + step, tm = (t0 + t1) / 2;
           var ca0 = Math.cos(t0), sa0 = Math.sin(t0), ca1 = Math.cos(t1), sa1 = Math.sin(t1);
           var cm = Math.cos(tm), sm = Math.sin(tm);
+          // Lambert plus a specular lobe towards the eye: that narrow bright band
+          // running down a lit cylinder is what makes it read as steel
+          var nv = rotPoint([cm, 0, sm], cy, sy, cp, sp);
+          var hx2 = LGT[0], hy2 = LGT[1], hz2 = LGT[2] + 1;
+          var hl = Math.sqrt(hx2 * hx2 + hy2 * hy2 + hz2 * hz2) || 1;
+          var spec = Math.pow(Math.max(0, (nv[0] * hx2 + nv[1] * hy2 + nv[2] * hz2) / hl), 26) * 0.95;
+          var near = nv[2] > 0.10;
           add([
             [ca0 * RO, ya, sa0 * RO], [ca1 * RO, ya, sa1 * RO],
             [ca1 * RO, yb, sa1 * RO], [ca0 * RO, yb, sa0 * RO]
-          ], rgbShell, 0.55 + 0.55 * shadeN([cm, 0, sm]));
-          add([
-            [ca0 * RI, ya, sa0 * RI], [ca1 * RI, ya, sa1 * RI],
-            [ca1 * RI, yb, sa1 * RI], [ca0 * RI, yb, sa0 * RI]
-          ], mix(rgbBed, [16, 21, 33], 0.62), 0.95);
+          ], rgbShell, 0.50 + 0.52 * shadeN([cm, 0, sm]) + spec, null, near ? 0.55 : 1);
+          if (!near) {
+            add([
+              [ca0 * RI, ya, sa0 * RI], [ca1 * RI, ya, sa1 * RI],
+              [ca1 * RI, yb, sa1 * RI], [ca0 * RI, yb, sa0 * RI]
+            ], mix(rgbBed, [16, 21, 33], 0.62), 0.95);
+          }
         }
       }
 
@@ -482,23 +617,60 @@
         if (!pc) return;
         var rad = (pt[3] * f) / pc.z;
         if (rad < 0.4) return;
-        var rgbP = mix(colorAt(fieldAtY(pt[1]), lim), PELLET, 0.42);
+        var rgbP = mix(colorAt(fieldAtY(pt[1]), lim), PELLET,
+          varKey === 'T'
+            ? 0.10 + 0.34 * (1 - (fieldAtY(pt[1]) - lim.min) / (lim.max - lim.min))
+            : 0.42);
         faces.push({ kind: 'pellet', x: pc.x, y: pc.y, r: rad, rgb: rgbP, depth: pc.z });
       });
 
-      /* --- flanges, pigtails, end caps ------------------------------------ */
+      /* --- headers, pigtails, end caps ------------------------------------ */
 
       [[Y_T, 1], [Y_B, -1]].forEach(function (fl) {
         var yEnd = fl[0], sgn = fl[1];
         addCyl([0, yEnd, 0], [0, yEnd + sgn * FLANGE_H, 0], FLANGE_R, 28, STEEL, 0.95, true);
         addCyl([0, yEnd, 0], [0, yEnd - sgn * 0.02, 0], RO + 0.012, 24, STEEL_DARK, 0.9, false);
         var yPipe = sgn * PIPE_Y;
-        addCyl([0, yEnd + sgn * FLANGE_H, 0], [0, yPipe, 0], PIPE_R, 16, STEEL, 0.95, true);
         var xDir = sgn > 0 ? 1 : -1;
+        // riser, welded elbow, then the horizontal pigtail leaving the tube
+        addCyl([0, yEnd + sgn * FLANGE_H, 0], [0, yPipe, 0], PIPE_R, 16, STEEL, 0.95, true);
         addCyl([0, yPipe, 0], [xDir * PIPE_X, yPipe, 0], PIPE_R, 14, STEEL, 0.95, true);
+        addCyl([xDir * (PIPE_X - 0.03), yPipe - PIPE_R * 1.1, 0],
+          [xDir * (PIPE_X - 0.03), yPipe + PIPE_R * 1.1, 0], PIPE_R * 1.24, 12, STEEL, 1, true);
         addCyl([xDir * PIPE_X, yPipe, 0], [xDir * (PIPE_X + 0.05), yPipe, 0],
           PIPE_R * 1.25, 14, STEEL_DARK, 1, true);
+        // isolation valve: bonnet stem plus a hand wheel across the line
+        var vx = xDir * PIPE_X * 0.58;
+        addCyl([vx, yPipe, 0], [vx, yPipe + 0.15, 0], PIPE_R * 0.5, 10, STEEL_DARK, 1, true);
+        addCyl([vx, yPipe + 0.16, -0.012], [vx, yPipe + 0.16, 0.012], 0.115, 18, STEEL_DARK, 1, true);
       });
+
+      /* --- fuel-gas header along the roof, feeding both burners ----------- */
+
+      var FY = Y_T - 0.13, FZ = BURNER_Z - 0.30;
+      addCyl([-1.24, FY, FZ], [1.24, FY, FZ], 0.042, 10, STEEL_DARK, 0.9, true);
+      [-BURNER_X, BURNER_X].forEach(function (bx) {
+        addCyl([bx, FY, FZ], [bx, FY, BURNER_Z + 0.02], 0.028, 8, STEEL_DARK, 0.85, false);
+      });
+      addCyl([0, FY - 0.02, FZ], [0, FY + 0.10, FZ], 0.058, 10, STEEL_DARK, 1, true);
+
+      /* --- rising embers: the furnace is visibly burning ------------------- */
+
+      var EMB = 54;
+      for (var e = 0; e < EMB; e++) {
+        var eSide = (e % 2) ? 1 : -1;
+        var eLife = (animT * (0.13 + 0.04 * ((e * 7) % 5) / 4) + (e * 0.618034) % 1) % 1;
+        var eY = BURNER_Y - 0.44 * TUBE_H + eLife * (Y_T - 0.12 - (BURNER_Y - 0.44 * TUBE_H));
+        var eX = eSide * BURNER_X + Math.sin(animT * 1.7 + e * 2.1) * (0.05 + 0.13 * eLife);
+        var eZ = BURNER_Z + Math.cos(animT * 1.3 + e * 1.7) * (0.04 + 0.10 * eLife);
+        var epc = project([eX, eY, eZ]);
+        if (!epc) continue;
+        faces.push({
+          kind: 'ember', x: epc.x, y: epc.y, depth: epc.z,
+          r: Math.max(1.3, (0.019 * f) / epc.z),
+          alpha: 0.62 * Math.sin(Math.PI * eLife)
+        });
+      }
 
       /* --- paint ---------------------------------------------------------- */
 
@@ -506,6 +678,25 @@
 
       for (var fi = 0; fi < faces.length; fi++) {
         var face = faces[fi];
+
+        if (face.kind === 'ember') {
+          var eg = cGrad(face.x, face.y, face.r * 2.4, [
+            [0, 'rgba(255,228,168,' + (0.9 * face.alpha) + ')'],
+            [0.5, 'rgba(255,146,52,' + (0.34 * face.alpha) + ')'],
+            [1, 'rgba(190,54,8,0)']
+          ]);
+          ctx.beginPath();
+          for (var ke = 0; ke < 10; ke++) {
+            var ae = (TAU * ke) / 10;
+            var ex = face.x + Math.cos(ae) * face.r * 2.2;
+            var ey = face.y + Math.sin(ae) * face.r * 2.2;
+            if (ke === 0) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
+          }
+          ctx.closePath();
+          ctx.fillStyle = eg || ('rgba(255,196,110,' + face.alpha + ')');
+          ctx.fill();
+          continue;
+        }
 
         if (face.kind === 'pellet') {
           var r = face.r, px = face.x, py = face.y;
@@ -516,38 +707,48 @@
             if (k2 === 0) ctx.moveTo(xx, yy2); else ctx.lineTo(xx, yy2);
           }
           ctx.closePath();
-          var body = css(face.rgb, 0.78);
+          var body = css(face.rgb, 0.52);
           ctx.fillStyle = body;
           ctx.fill();
-          ctx.strokeStyle = body;
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
 
-          ctx.beginPath();
-          for (var k3 = 0; k3 < 8; k3++) {
-            var ang3 = (TAU * k3) / 8;
-            var hx = px - r * 0.30 + Math.cos(ang3) * r * 0.32;
-            var hy = py - r * 0.34 + Math.sin(ang3) * r * 0.32;
-            if (k3 === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+          // three tones per sphere: dark rim, lit body, small specular dot
+          var tones = [[-0.10, 0.88, 0.92], [-0.32, 0.34, 1.34]];
+          for (var ti = 0; ti < tones.length; ti++) {
+            var t0 = tones[ti];
+            var ox = px + t0[0] * r, oy = py + (t0[0] - 0.02) * r;
+            ctx.beginPath();
+            for (var k3 = 0; k3 < 8; k3++) {
+              var ang3 = (TAU * k3) / 8;
+              var hx = ox + Math.cos(ang3) * r * t0[1];
+              var hy = oy + Math.sin(ang3) * r * t0[1];
+              if (k3 === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+            }
+            ctx.closePath();
+            var tc = css(face.rgb, t0[2]);
+            ctx.fillStyle = tc;
+            ctx.fill();
           }
-          ctx.closePath();
-          var hi = css(face.rgb, 1.18);
-          ctx.fillStyle = hi;
-          ctx.fill();
-          ctx.strokeStyle = hi;
-          ctx.stroke();
           continue;
         }
 
         var pts = face.pts;
-        var fill = css(face.rgb, face.shade, face.alpha);
+        var fill;
+        if (face.grad) {
+          var gr = face.grad;
+          fill = gr.type === 'v'
+            ? vGrad(gr.y0, gr.y1, gr.stops)
+            : cGrad(gr.cx, gr.cy, gr.r, gr.stops);
+          if (!fill) fill = gr.stops[gr.stops.length - 1][1];
+        } else {
+          fill = css(face.rgb, face.shade, face.alpha);
+        }
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
         for (var p2 = 1; p2 < pts.length; p2++) ctx.lineTo(pts[p2].x, pts[p2].y);
         ctx.closePath();
         ctx.fillStyle = fill;
         ctx.fill();
-        if (face.alpha > 0.999) {
+        if (!face.grad && face.alpha > 0.999) {
           ctx.strokeStyle = fill;        // same-colour hairline hides facet seams
           ctx.lineWidth = 0.7;
           ctx.stroke();
@@ -608,18 +809,23 @@
     /* ---- interaction ---------------------------------------------------- */
 
     function loop(ts) {
+      if (reduce) { stopLoop(); return; }
       raf = window.requestAnimationFrame(loop);
-      if (dragging) return;
-      if (!autoRotate) { stopLoop(); return; }
-      if (ts - lastDraw < 42) return;
+      if (!lastDraw) lastDraw = ts - 40;
+      var dt = Math.min(250, ts - lastDraw);
+      if (dt < 40) return;
       lastDraw = ts;
-      sway += 0.011;
-      yaw = yawBase + 0.17 * Math.sin(sway);
+      animT += dt / 1000;
+      if (dragging) return;                 // the drag handler paints its own frames
+      if (autoRotate) {
+        sway += 0.011 * (dt / 40);
+        yaw = yawBase + 0.17 * Math.sin(sway);
+      }
       draw();
     }
 
     function startLoop() {
-      if (raf != null || reduce || !autoRotate) return;
+      if (raf != null || reduce) return;
       raf = window.requestAnimationFrame(loop);
     }
 
@@ -633,7 +839,6 @@
       lastY = ev.clientY || 0;
       autoRotate = false;
       yawBase = yaw;
-      stopLoop();
       if (canvas.setPointerCapture && ev.pointerId != null) {
         try { canvas.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
       }
@@ -669,7 +874,6 @@
       else return;
       autoRotate = false;
       yawBase = yaw;
-      stopLoop();
       draw();
       if (ev.preventDefault) ev.preventDefault();
     }
